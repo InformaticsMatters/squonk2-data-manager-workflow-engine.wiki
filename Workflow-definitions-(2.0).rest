@@ -4,12 +4,12 @@ Workflows are defined using YAML. The schema for a workflow can be found in the 
 
 What follows is a discussion of workflows for version 2.0 of the workflow engine.
 
-Broadly, a workflow definition requires the following: -
+In general, a workflow definition requires a declaration of the following: -
 
-- **Information**
-- **Variables**
-- **Variable Mapping**
-- **Steps**
+1. **Information**
+2. **Variables**
+3. **Variable Mapping**
+4. **Steps**
 
 You can find a number of example workflows in the engine repository's ``test/workflow-definitions`` directory.
 
@@ -25,9 +25,9 @@ kind         String A fixed value
 kind-version String A fixed value
                     that needs to be set to ``2025.2``
 name         String The workflow name.
-                    AN RFC1035-compliant string,
-                    essentially up to 64 lower-case letters, digits
-                    and hyphens.
+                    An `RFC1035`_ label name compliant string.
+                    Essentially up to 64 lower-case letters, digits
+                    and hyphens (not ending with ``-``).
 description  String An optional free-format text property that
                     provides the user with a high-level description of
                     the workflow.
@@ -52,3 +52,5 @@ Variable Mappings
 
 Steps
 =====
+
+.. _rfc1035: https://www.ietf.org/rfc/rfc1035.txt
