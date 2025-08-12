@@ -3,3 +3,13 @@ Workflows are defined using YAML. The schema for a workflow can be found in the 
 - ``https://raw.githubusercontent.com/InformaticsMatters/squonk2-data-manager-workflow-engine/refs/heads/2.0/workflow/workflow-schema.yaml``
 
 What follows is a discussion of workflows for version 2.0 of the workflow engine.
+
+Header/information section
+==========================
+All workflows need a header/information section. Consequently all workflows need to provide the following root-level properties: -
+
+====    
+Property Type Description
+====
+kind     String
+====
