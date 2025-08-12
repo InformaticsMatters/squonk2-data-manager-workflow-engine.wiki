@@ -127,6 +127,24 @@ In the following example the workflow declares two options: ``option-a`` whose v
 
 Steps
 =====
+Jobs that are run in the workflow are defined in the root-level property ``steps``, an array of Job *specifications*, *inputs*, *options* and *outputs*. The engine will execute steps in the order they are defined.
+
+Every step requires a ``name`` and a ``specification``. The name identifies the step, which has to be unique within the workflow. The specification provides a structured definition of a Squonk2 Job that includes its ``variables`` (names and values). This *specification* behaves exactly as it does when providing a specific action when launching a Data Manager Job via the API. 
+
+In the following example the workflow declares a step that will run the ``rdkit-molprops`` Job exposing the variable ``col1`` with a default value of 123: -
+
+.. code-block:: yaml
+
+   steps:
+   - name: step1
+     description: Add column 1
+     specification:
+       collection: workflow-engine-unit-test-jobs
+       job: rdkit-molprops
+       version: "1.0.0"
+       variables:
+         name: "col1"
+         value: 123
 
 .. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
 .. _rfc1035: https://www.ietf.org/rfc/rfc1035.txt
