@@ -1,1 +1,9 @@
 The **Workflow Engine** is a framework that allows the construction of automated connected sequences of Job executions in Squonk2. It runs as an event-driven service in the Data Manager and manages the execution of Jobs using a YAML-based workflow definition. It uses the Data Manger API and has access to its internal **Instance Launcher** to start **Instances** (**Pods**) in the Kubernetes environment.
+
+The engine depends on some of our other external public repositories: -
+
+- `squonk2-protobuf`_
+- `squonk2-data-manager-job-decoder`_
+
+.. _squonk2-protobuf: https://github.com/InformaticsMatters/squonk2-protobuf
+.. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
