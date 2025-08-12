@@ -56,6 +56,8 @@ A workflow that contains variables (and all of them do) must contain a root-leve
 
 Inputs
 ------
+We refer to *inputs* when we discuss files expected by Jobs.
+
 It may seem to duplicate values form the ``variables`` section. ``inputs`` is an array that simply identifies input variable names used somewhere within the workflow. It's a temporary structure in 2.0 to simplify UI development by separating workflow semantics from Job execution.
 
 Here's an example: -
@@ -69,6 +71,28 @@ Here's an example: -
    
 Outputs
 -------
+We refer to *outputs* when we discuss files created by Jobs.
+
+The ``outputs`` section of the ``variable-mapping`` block is an array that declares all the outputs of the workflow. These will typically be the *outputs* of one of the Jobs the workflow executes. Each output declaration contains the name of a workflow output variable and the Job and output variable that is its source.
+
+    Jobs in a workflow are defined in a ``step``, which will be covered in the **steps** section below.
+
+In the following example the workflow declares two outputs: ``output-a`` will be a copy of the file named in the Job variable ``output-file`` used in ``step-4``, and ``output-b``, which will be a copy of the file named in the Job variable ``output-file`` used in ``step-5``: -
+
+.. code-block:: yaml
+
+   variable-mapping:
+     outputs:
+     - name: output-a
+       from:
+         step: step-4
+         output: output-file
+     - name: output-b
+       from:
+         step: step-5
+         output: output-file
+
+When a workflow finishes (successfully) the outputs are copied (sym-linked) to the **Project** directory the workflow is executed in. Files not declared an output are left in their Job executions directory, which is separate to the Project directory. This behaviour is the responsibility of the Data Manager.
 
 Options
 -------
