@@ -92,6 +92,14 @@ In the following example the workflow declares two outputs: ``output-a`` will be
          step: step-5
          output: output-file
 
+The name of a workflow output file is set by the variable in the ``variables`` section whose name is provided as the ``variable-mapping->outputs->name`` value. 
+
+.. warning::
+   The workflow engine currently is not looking at the ``variables`` section
+   and clearly is unable to satisfy this part of the design at the moment.
+   Instead the name of the file will be the value of the corresponding
+   step output variable.
+
 When a workflow finishes (successfully) the outputs are copied (sym-linked) to the **Project** directory the workflow is executed in. Files not declared an output are left in their Job executions directory, which is separate to the Project directory. This behaviour is the responsibility of the Data Manager.
 
 Options
