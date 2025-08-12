@@ -4,12 +4,45 @@ Workflows are defined using YAML. The schema for a workflow can be found in the 
 
 What follows is a discussion of workflows for version 2.0 of the workflow engine.
 
-Header/information section
-==========================
-All workflows need a header/information section. Consequently all workflows need to provide the following root-level properties: -
+Broadly, a workflow definition requires the following: -
 
-====    
-Property Type Description
-====
-kind     String
-====
+- **Information**
+- **Variables**
+- **Steps**
+
+Information
+===========
+All workflows need an information section, typically found at the start of the definition. The supported root-level properties are described in the following table: -
+
+============ ====== ===========
+Property     Type   Description
+============ ====== ===========
+kind         String A fixed value
+                    that needs to be set to ``DataManagerWorkflow``
+kind-version String A fixed value
+                    that needs to be set to ``2025.2``
+name         String The workflow name.
+                    AN RFC1035-compliant string,
+                    essentially up to 64 lower-case letters, digits
+                    and hyphens.
+description  String An optional free-format text property that
+                    provides the user with a high-level description of
+                    the workflow.
+============ ====== ===========
+
+Here's an example: -
+
+.. code-block:: yaml
+
+   ---
+   kind: DataManagerWorkflow
+   kind-version: "2025.2"
+   name: nop-fail
+   description: >-
+     A workflow with one step that fails
+
+Variables
+=========
+
+Steps
+=====
