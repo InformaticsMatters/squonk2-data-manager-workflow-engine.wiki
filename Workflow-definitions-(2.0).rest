@@ -22,8 +22,9 @@ Property     Type   Description
 ============ ====== ===========
 kind         String A fixed value
                     that needs to be set to ``DataManagerWorkflow``
-kind-version String A fixed value
-                    that needs to be set to ``2025.2``
+                    and will not change in future engine versions
+kind-version String An enum string value
+                    that needs to be set to ``2025.2`` for version 2.0
 name         String The workflow name.
                     An `RFC1035`_ label name compliant string.
                     Essentially up to 64 lower-case letters, digits
