@@ -47,5 +47,8 @@ Here's an example: -
 Variables
 =========
 
+Variable Mappings
+=================
+
 Steps
 =====
