@@ -94,7 +94,7 @@ In the following example the workflow declares two outputs: ``output-a`` will be
 
 The name of a workflow output file is set by the variable in the ``variables`` section whose name is provided as the ``variable-mapping->outputs->name`` value. 
 
-.. warning::
+Warning
    The workflow engine currently is not looking at the ``variables`` section
    and clearly is unable to satisfy this part of the design at the moment.
    Instead the name of the file will be the value of the corresponding
@@ -104,7 +104,26 @@ When a workflow finishes (successfully) the outputs are copied (sym-linked) to t
 
 Options
 -------
+We refer to *options* when we discuss parameters used in Jobs, configuration values that are not input or output files.
 
+The ``options`` section of the ``variable-mapping`` block is an array that declares all the options of the workflow and an array of Job options they are to be used for.
+
+In the following example the workflow declares two options: ``option-a`` whose value will be used for the Job variable ``threshold`` in ``step-1``, and ``option-b`` which will be used for Job variable ``floor`` in ``step-1``, and Job variable ``minimum`` in ``step-2``: -
+
+.. code-block:: yaml
+
+   variable-mapping:
+     options:
+     - name: option-a
+       as:
+       - option: threshold
+         step: step-1
+     - name: option-b
+       as:
+       - option: floor
+         step: step-1
+       - option: minimum
+         step: step-2
 
 Steps
 =====
