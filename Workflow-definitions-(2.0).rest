@@ -8,6 +8,7 @@ Broadly, a workflow definition requires the following: -
 
 - **Information**
 - **Variables**
+- **Variable Mapping**
 - **Steps**
 
 You can find a number of example workflows in the engine repository's ``test/workflow-definitions`` directory.
