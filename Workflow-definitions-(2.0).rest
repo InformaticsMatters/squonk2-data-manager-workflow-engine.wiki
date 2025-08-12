@@ -2,7 +2,8 @@ Workflows are defined using YAML. The schema for a workflow can be found in the 
 
 - ``https://raw.githubusercontent.com/InformaticsMatters/squonk2-data-manager-workflow-engine/refs/heads/2.0/workflow/workflow-schema.yaml``
 
-What follows is a discussion of workflows for version 2.0 of the workflow engine.
+    What follows is a discussion of workflows for version 2.0 of the workflow engine.
+    You can find a number of example workflows in the engine repository's ``test/workflow-definitions`` directory.
 
 In general, a workflow definition requires a declaration of the following: -
 
@@ -10,8 +11,6 @@ In general, a workflow definition requires a declaration of the following: -
 2. **Variables**
 3. **Variable Mapping**
 4. **Steps**
-
-You can find a number of example workflows in the engine repository's ``test/workflow-definitions`` directory.
 
 Information
 ===========
