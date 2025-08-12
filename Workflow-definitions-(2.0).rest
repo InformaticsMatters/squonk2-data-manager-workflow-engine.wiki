@@ -47,6 +47,7 @@ Here's an example: -
 
 Variables
 =========
+An optional (although typically always present) root-level property ``variables`` declares all the ``inputs``, ``outputs`` and ``options`` a user is expected to provide when they execute the workflow. The workflow's schema does not cover this section, its structure is defined by the Data Manager Job definitions schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present so that 
 
 Variable Mapping
 ================
@@ -54,4 +55,5 @@ Variable Mapping
 Steps
 =====
 
+.. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
 .. _rfc1035: https://www.ietf.org/rfc/rfc1035.txt
