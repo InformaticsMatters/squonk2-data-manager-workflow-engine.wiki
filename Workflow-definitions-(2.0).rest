@@ -46,10 +46,33 @@ Here's an example: -
 
 Variables
 =========
-An optional (although typically always present) root-level property ``variables`` declares all the ``inputs``, ``outputs`` and ``options`` a user is expected to provide when they execute the workflow. The workflow's schema does not cover this section, its structure is defined by the Data Manager Job definitions schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present so that 
+An optional (although typically always present) root-level property ``variables`` declares all the ``inputs``, ``outputs``, and ``options`` a user is expected to provide when they execute the workflow.
+
+    The workflow's schema does not cover this section, its structure is defined by the Data Manager Job definitions schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present to simplify UI development by allowing it to reuse variable logic used when launching Jobs.
 
 Variable Mapping
 ================
+A workflow that contains variables (and all of them do) must contain a root-level ``variable-mapping`` property. This is a structure that defines the mapping of workflow variable to the variables of the individual Jobs within the workflow. There are sections for ``inputs``, ``ouptuts``, and ``options``.
+
+Inputs
+------
+It may seem to duplicate values form the ``variables`` section. ``inputs`` is an array that simply identifies input variable names used somewhere within the workflow. It's a temporary structure in 2.0 to simplify UI development by separating workflow semantics from Job execution.
+
+Here's an example: -
+
+.. code-block:: yaml
+
+   variable-mapping:
+     inputs:
+     - name: input-1.sdf
+     - name: input-2.sdf
+   
+Outputs
+-------
+
+Options
+-------
+
 
 Steps
 =====
