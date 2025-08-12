@@ -1,1 +1,5 @@
-TBD
+Workflows are defined using a YAML file. The schema for the workflow file can be found in the engine's repository (``workflow/workflow-schema.yaml``) and it can be used as a schema in an editor using a suitable URL. As an example, here's the URL for version 2.0 of the engine: -
+
+- ``https://raw.githubusercontent.com/InformaticsMatters/squonk2-data-manager-workflow-engine/refs/heads/2.0/workflow/workflow-schema.yaml``
+
+What follows is a discussion of workflows for version 2.0 of the workflow engine.
