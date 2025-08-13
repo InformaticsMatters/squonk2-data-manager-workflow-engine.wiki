@@ -1,0 +1,2 @@
+The workflow engine launches **Steps** (Jobs/Instances) in response to either a **WorkflowMessage** (START) message or a **PodMessage** (for a successful step completion).
+
