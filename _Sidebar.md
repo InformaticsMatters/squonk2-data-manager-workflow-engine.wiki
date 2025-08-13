@@ -2,9 +2,10 @@
 
 * [Home][home]
 * Design
-  * [Workflow Definitions][workflow-definitions]
+  * [Workflow definitions][workflow-definitions]
   * [Filesystem][filesystem]
   * [Event system][event-system]
+  * [Launching steps][launching-steps]
 
 ---
 
