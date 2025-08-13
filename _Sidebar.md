@@ -8,6 +8,8 @@
   * [Launching steps][launching-steps]
     * [Setting step variables][setting-step-variables]
     * [Handling launch errors][handling-launch-errors]
+  * [Terminating a workflow][terminating-a-workflow]
+
 ---
 
 [event-system]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Event-system
@@ -16,4 +18,5 @@
 [home]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Home
 [launching-steps]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Launching-steps
 [setting-step-variables]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Setting-step-variables
+[terminating-a-workflow]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Terminating-a-workflow
 [workflow-definitions]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Workflow-definitions-(2.0)
