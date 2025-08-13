@@ -7,11 +7,12 @@
   * [Event system][event-system]
   * [Launching steps][launching-steps]
     * [Setting step variables][setting-step-variables]
-
+    * [Handling launch errors][handling-launch-errors]
 ---
 
 [event-system]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Event-system
 [filesystem]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Filesystem-directories-(Projects-and-Instances)
+[handling-launch-errors]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Handling-launch-errors
 [home]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Home
 [launching-steps]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Launching-steps
 [setting-step-variables]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Setting-step-variables
