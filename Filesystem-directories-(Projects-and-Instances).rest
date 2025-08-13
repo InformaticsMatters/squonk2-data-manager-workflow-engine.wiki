@@ -1,0 +1,23 @@
+Jobs and Workflows are executed by users in a Data Manager **Project** for which they have *editorial* authority. When a user creates a project the Data Manager creates a *project volume* where files (and Datasets) can be deposited.
+
+When a user executes a workflow they execute the workflow in a project but only the files in the project directory that are named as workflow inputs are available to the jobs the workflow runs.
+
+**Why?**
+
+Each workflow **step** results in the execution of a Data Manager Job **Instance**, a kubernetes `Pod`_ used for the Job's container image. Instances do not have access to the project's files directly. Instead, when an instance is created, a sub-directory within the chosen project volume is also created. This instance-specific volume is mounted into the instance Pod (typically ``/work``). Consequently Jobs (instances) cannot access their parent directory.
+
+**How do Jobs access project files?**
+
+Prior to launching the Job (instance) the Data Manager copies (hard-links) all the files identified as *inputs* into the instance directory it created for the Job. When the Job is complete the Data Manger copies (hard-links) all the Job's *outputs* back to the parent project directory.
+
+Accessing project files (workflow inputs)
+-----------------------------------------
+Similar to Job execution, any **Step** in a workflow (essentially a Job Instance) that needs to access a project-level file relies on the file having been named in the workflow's ``variables`` ``inputs`` array.
+
+Writing project files (workflow outputs)
+----------------------------------------
+The Data Manager is not responsible for knowing whether the step it executes will be the last, or whether its *outputs* need to be copied (hard-linked) to the parent Project directory. Here the engine has to help the Data Manager by providing the step reference and its outputs via an API method (``realise_ouputs()``).
+
+The Data Manager uses the list of outputs provided in the API call, copying the files from the step's Instance directory to the parent project directory. 
+
+.. _pod: https://kubernetes.io/docs/concepts/workloads/pods/
