@@ -8,8 +8,13 @@ For the simple linear engine implementation the engine can assume that the *firs
 
 As well as identifying the first step, one of the most important parts of the engine's responsibilities is the formation of a dictionary of variables that it needs to pass to the **InstanceLauncher** in order to actually start the step. The engine *must* provide names and values for all the variables the first step declares as *inputs*, *options*, and *outputs*.
 
+As this is a complex process, and common to the actions required when continuing a workflow (see below), it is documented separately in `Setting step variables`_
+
 Continuing a workflow
 =====================
 
 Stopping a workflow
 ===================
+
+
+.. _setting step variables: https://example.com
