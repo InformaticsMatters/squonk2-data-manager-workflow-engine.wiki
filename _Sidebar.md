@@ -1,14 +1,13 @@
 # The Workflow Engine
 
 * [Home][home]
-* Design
-  * [Workflow definitions][workflow-definitions]
-  * [Filesystem][filesystem]
-  * [Event system][event-system]
-  * [Launching steps][launching-steps]
-    * [Setting step variables][setting-step-variables]
-    * [Handling launch errors][handling-launch-errors]
-  * [Terminating a workflow][terminating-a-workflow]
+* [Workflow definitions][workflow-definitions]
+* [Filesystem][filesystem]
+* [Event system][event-system]
+* [Launching steps][launching-steps]
+  * [Setting step variables][setting-step-variables]
+  * [Handling launch errors][handling-launch-errors]
+* [Terminating a workflow][terminating-a-workflow]
 
 ---
 
