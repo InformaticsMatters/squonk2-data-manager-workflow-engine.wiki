@@ -49,6 +49,6 @@ Typically the engine would use ``1`` for the first invocation, ``2`` for the sec
 See also
 ========
 
-- Shortcut doc `Workflow job replication`_
+1. Shortcut doc `Workflow job replication`_
 
 .. _workflow job replication: https://app.shortcut.com/informaticsmatters/write/IkRvYyI6I3V1aWQgIjY4MjQ1M2U0LTBmYjAtNDc4Ny1iMjc1LTJjNTkzNGZkYmFlMCI=
