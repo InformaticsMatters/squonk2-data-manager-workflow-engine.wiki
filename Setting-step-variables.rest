@@ -21,6 +21,8 @@ Imortantly: --
 Example 1
 =========
 
+If we have the following **Workflow**: -
+
 .. code-block:: yaml
 
     variable-mapping:
@@ -31,6 +33,15 @@ Example 1
         from:
           step: final-step
           output: outputFile
+      options:
+      - name: rdkitPropertyName
+        as:
+        - option: name
+          step: step1
+      - name: rdkitPropertyValue
+        as:
+        - option: value
+          step: step1
 
     steps:
     - name: step-1
@@ -42,5 +53,26 @@ Example 1
       - output: outputFile
         as: first-step.out.smi
 
-Inputs
-    ``inputFile`` is declared as being derived from a workflow input. The engine needs to provide an `inputFile` variable. Heree it's value is the value will be the value of 
+And the following **RunningWorkflow** variables (note that all values are strings): -
+
+.. code-block:: json
+
+    {
+      "candidateMolecules": "C=1CCCCC1",
+      "rdkitPropertyName": "x",
+      "rdkitPropertyValue": "17"
+    }
+
+Then the step variables will be: -
+
+.. code-block:: json
+
+    {
+      "inputFile": "C=1CCCCC1",
+      "outputFile": "first-step.out.smi",
+      "name": "x",
+      "value": "17"
+    }
+
+- **step-1**'s ``inputFile`` is derived from the workflow's input ``candidateMolecules``
+- The variable mapping also declares two options for **step-1** (``name`` and ``value``)
