@@ -15,7 +15,7 @@ As well as identifying the first step, one of the most important parts of the en
 When starting a workflow's first step the engine must do the following: -
 
 1. Use the API Adapter to create a **RunningWorkflowStep** record
-2. Determine the steps' variables and values (see `Setting step variables`_)
+2. Determine the step's variables and values (see `Setting step variables`_)
 3. Optionally use the DM **Job Decoder** to verify that the chosen variables and values satisfy the Step's Job command
 4. Save the step's variables in the **RunningWorkflowStep**. This is required to allow the use of a steps's variables in future steps.
 5. Create and populate a **LaunchParameters** object
@@ -27,8 +27,8 @@ The engine *decides* whether a workflow is to continue (more steps are the be la
 
 1. The **PodMessage** contains an ``instance`` reference that the engine **MUST** use to obtain the **Instance** record from the DM (using the workflow DM API)
 2. The **Instance** record will contain a ``running_workflow_step_id``, a UUID for the **RunningWorkflowStep** record that is the cause of the instance. The engine **MUST** retrieve the **RunningWorkflowStep** (and then **RunningWorkflow** and **Workflow** records).
-3. Armed with the suite of workflow database records the engine should be able to determine which *Step** should be launched next and then orchestrate the launch of that step.
-4. If there are no more steps the engine should apply the actions described in `Terminating a workflow`_
+3. Armed with the suite of workflow database records the engine should be able to determine which *Step** should be launched next. If there are no more steps the engine should apply the actions described in `Terminating a workflow`_
+4. If there is a new step to launch, apply the actions from the **Starting a workflow** section above.
 
 Stopping a workflow
 ===================
