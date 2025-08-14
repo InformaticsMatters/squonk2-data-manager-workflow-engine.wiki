@@ -1,16 +1,16 @@
-The workflow engine launches **Steps** (Jobs/Instances) in response to **Events** (messages) sent to its ``WorkflowEngine.handle_message()`` method. These messages are either a **WorkflowMessage** ``START`` message or a **PodMessage** that is sent when an existing step has finished (successfully or not).
+The workflow engine launches **Steps** (Jobs Instances) in response to **Events** (messages) sent to its ``WorkflowEngine.handle_message()`` method. These messages are either a **WorkflowMessage** ``START`` message or a **PodMessage** that is sent when an existing step has finished (successfully or not).
 
 Starting a workflow
 ===================
-A new workflow starts when the engine receives a **WorkflowMessage** where ``action="START"``.
+Workflows are started when a client (user) invokes the ``/workflow/{id}/run`` method in the DM API. The DM will respond my creating a **RunningWorkflow** record and then send a **WorkflowMessage** message to the engine's ``handle_message()`` method with ``action="SATRT"``.
 
-The message will provide the UUID of a **RunningWorkflow** record that has been created by the DM. The engine must use this message property to obtain that record and that of the **Workflow** using the Workflow API given to the class initialiser. The engine will also use the **InstanceLauncher**, also given to the engine's class initialiser. 
+The message will provide the UUID of a **RunningWorkflow** record that has been created by the DM. The engine must use this message property to obtain the database record and that of the **Workflow**. The engine does this using the Workflow API given to the class initialiser. The engine will also use the **InstanceLauncher**, also given to the engine's class initialiser. 
  
-For the simple linear engine implementation the engine can assume that the *first* step declared in the workflow is the first step to execute.
+For the simple linear engine implementation the engine can assume that the *first* step declared in the workflow YAML definition is the first step to execute.
 
-As well as identifying the first step, one of the most important parts of the engine's responsibilities is the formation of a dictionary of variables that it needs to pass to the **InstanceLauncher** in order to actually start the step. The engine *must* provide names and values for all the variables the first step declares as *inputs*, *options*, and *outputs*.
+As well as identifying the first step, one of the most important parts of the engine's responsibilities is the formation of a dictionary of variables that it needs to pass to the **InstanceLauncher** in order to actually start the step. The engine *must* provide names and values for all the variables for every Step Job that it executes. Each step declares these in its *inputs*, *options*, and *outputs* declarations.
 
-    As this is a complex process, and common to the actions required when continuing a workflow (see below), it is documented separately in `Setting step variables`_.
+    As this is a complex process, and a process common to the actions required when continuing a workflow (see below), it is documented separately in `Setting step variables`_.
 
 When starting a workflow's first step the engine must do the following: -
 
@@ -26,6 +26,7 @@ Continuing a workflow
 
 Stopping a workflow
 ===================
+Workflows that are running can be stopped before they finish when a client (user) invokes the ``/workflow/{id}/stop`` method in the DM API. The DM will respond my sending a **WorkflowMessage** message to the engine's ``handle_message()`` method with ``action="STOP"``.
 
 
 .. _setting step variables: https://example.com
