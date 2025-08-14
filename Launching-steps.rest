@@ -28,5 +28,12 @@ Stopping a workflow
 ===================
 Workflows that are running can be stopped before they finish when a client (user) invokes the ``/workflow/{id}/stop`` method in the DM API. The DM will respond my sending a **WorkflowMessage** message to the engine's ``handle_message()`` method with ``action="STOP"``.
 
+In response to this message the engine **MUST**: -
+
+1. Call the API adapter's ``set_running_workflow_done()`` method setting ``success=False``, provide a non-zero value to ``error_num`` and an ``error_msg`` value (typically **User stopped**).
+
+Additionally, once the message has been handled the engine must handle the termination of any existing running Steps, knowing that the user has asked the workflow to stop. When steps for the workflow end (with the receoption of a corresponding **PodMessage**) the engine **MUST** mark the step's **RunningWorkflowStep** record (using the DM workflow API) as finished (successfully or otherwise).
+
+The engine **MUST NOT** launch any new Steps for a Workflow that has been stopped.
 
 .. _setting step variables: https://example.com
