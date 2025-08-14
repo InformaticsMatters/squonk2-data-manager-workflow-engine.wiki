@@ -4,5 +4,16 @@ If the final **PodMessage** has indicated a failure (its ``exit_code`` is non-ze
 
 If the final **PodMessage** has indicated success the following actions are required: -
 
+Required Actions
+================
+
+The engine must decide whether the workflow has *outputs*. If it does it must pass the identity of the RunningWorkflowStep to the API ``realise_outputs()`` method. This allows the DM to copy the output files of the step to the workflow **Project** directory.
+
+The API method ``set_running_workflow_step_done()`` must be called, setting ``success`` to ``True`` and setting ``error_num`` to ``0`` (zero).
+
+The API method ``set_running_workflow_done()`` must be called, setting ``success`` to ``True``.
+
+**- DESIGN FLAW -**
+    More than one step can declare outputs, so the engine needs to be able to pass an array of RunningWorkflowStep UUIDs.
 
 .. _required actions: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Handling-launch-errors#required-actions
