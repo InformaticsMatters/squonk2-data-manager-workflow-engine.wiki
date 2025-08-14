@@ -1,1 +1,1 @@
-When the last step of a workflow has completed, or is any step fails, or fails to launch, the engine will terminate the running workflow.
+When the last step of a workflow has completed, or if any step fails, or fails to launch, the engine will terminate the running workflow.
