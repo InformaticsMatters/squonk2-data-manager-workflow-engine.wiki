@@ -8,6 +8,7 @@
 * [Launching steps][launching-steps] (wip)
   * [Setting step variables][setting-step-variables] (wip)
   * [Handling launch errors][handling-launch-errors]
+* [Step replication][step-replication] (wip)
 * [Terminating a workflow][terminating-a-workflow]
 
 ---
@@ -19,5 +20,6 @@
 [launching-steps]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Launching-steps
 [package-modules]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Package-modules
 [setting-step-variables]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Setting-step-variables
+[step-replication]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Step-replication-(fan%E2%80%90out)
 [terminating-a-workflow]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Terminating-a-workflow
 [workflow-definitions]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Workflow-definitions-(2.0)
