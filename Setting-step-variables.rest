@@ -10,13 +10,12 @@ Setting the variable map (a Python dictionary of Step variable names and values)
 
 With some examples, we'll now explore the process of collecting together a step's variables, which involves inspecting the **RunningWorkflow** record, the step's ``input``, ``options`` and ``outputs``, and the workflow's ``variable-mapping``.
 
-STEP VARIABLES NEED TO BE STORED!
-
 Imortantly: --
 
 - All top-level variables defined by the workflow are provided by the User when they run the workflow
-- The variables are available in the **RunningWorkflow** record's ``variables`` property (a map of names and values)
+- Workflow variables are available in the **RunningWorkflow** record's ``variables`` property (a map of names and values)
 - The engine can assume that the workflow has been validated and all the required variables have been provided
+- The engine must call ``set_running_workflow_step_variables()`` prior to launching the step with the variables that have been compiled for the step. This preserves the variables, which the engine may need to retrieve durign the processing of future steps in the workflow. 
 
 *In the following superfluous properties are omitted from the workflow for brevity. The following are essentially excerpts from otherwise valid workflows.*
 
