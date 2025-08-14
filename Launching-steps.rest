@@ -23,6 +23,12 @@ When starting a workflow's first step the engine must do the following: -
 
 Continuing a workflow
 =====================
+The engine *decides* whether a workflow is to continue (more steps are the be launched) when a **PodMessage** message is sent to the engine's ``handle_message()`` method.
+
+1. The **PodMessage** contains an ``instance`` reference that the engine **MUST** use to obtain the **Instance** record from the DM (using the workflow DM API)
+2. The **Instance** record will contain a ``running_workflow_step_id``, a UUID for the **RunningWorkflowStep** record that is the cause of the instance. The engine **MUST** retrieve the **RunningWorkflowStep** (and then **RunningWorkflow** and **Workflow** records).
+3. Armed with the suite of workflow database records the engine should be able to determine which *Step** should be launched next and then orchestrate the launch of that step.
+4. If there are no more steps the engine should apply the actions described in Blah
 
 Stopping a workflow
 ===================
