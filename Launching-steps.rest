@@ -1,4 +1,4 @@
-The workflow engine launches **Steps** (Jobs/Instances) in response to **Events** (messages) sent to its ``WorkflowEngine.handle_message()`` method. These messages are either a **WorkflowMessage** ``START`` message or a **PodMessage** that is sent when an exiting step has finished (successfully or not).
+The workflow engine launches **Steps** (Jobs/Instances) in response to **Events** (messages) sent to its ``WorkflowEngine.handle_message()`` method. These messages are either a **WorkflowMessage** ``START`` message or a **PodMessage** that is sent when an existing step has finished (successfully or not).
 
 Starting a workflow
 ===================
