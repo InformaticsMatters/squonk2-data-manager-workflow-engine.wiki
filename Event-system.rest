@@ -2,16 +2,16 @@ The workflow engine is distributed via PyPI and imported into the DM, which reli
 
 .. code-block:: python
 
-   from workflow.workflow_engine import WorkflowEngine
+    from workflow.workflow_engine import WorkflowEngine
 
 The DM is responsible for providing access to an API adapter the engine can call to access the DM database and an **InstanceLauncher** that will launch Step Jobs (Instances). The DM provides these objects when instantiating the engine, exposed here as the variables ``_DataManagerWorkflowAPIAdapter``, and ``_DataManagerInstanceLauncher``: -
 
 .. code-block:: python
 
-   _WorkflowEngine: WorkflowEngine = WorkflowEngine(
-       wapi_adapter=_DataManagerWorkflowAPIAdapter,
-       instance_launcher=_DataManagerInstanceLauncher,
-   )
+    _WorkflowEngine: WorkflowEngine = WorkflowEngine(
+        wapi_adapter=_DataManagerWorkflowAPIAdapter,
+        instance_launcher=_DataManagerInstanceLauncher,
+    )
 
 Once initialised the engine is required to respond to **Events** (messages) provided by the DM as it calls the engine's ``handle_message()``. This method must be designed not to block, and is required to complete with minimal delay.
 
