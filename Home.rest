@@ -14,8 +14,8 @@ The engine depends on some of our other external public repositories: -
 See also
 ========
 
-- Shortcut document: `Workflow engine design`_
-- Shortcut document: `Workflow execution (basic)`_
+1. Shortcut document: `Workflow engine design`_
+2. Shortcut document: `Workflow execution (basic)`_
 
 .. _workflow engine design: https://app.shortcut.com/informaticsmatters/write/IkRvYyI6I3V1aWQgIjY3MDc5MDQyLWUyNzctNGFlOC1iNGJmLTgwY2NkNTI5ODk2MSI=
 .. _workflow execution (basic): https://app.shortcut.com/informaticsmatters/write/IkRvYyI6I3V1aWQgIjY2ZGFjYWY5LTUwMTctNDYzOS1hZjAzLTExZTM3ZGU2OTgwZSI=
