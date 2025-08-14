@@ -8,4 +8,4 @@ Setting the variable map (a Python dictionary of Step variable names and values)
     # These variables "replace" any specification variables.
     launch_parameters. specification_variables = step_variables
 
-Let's now explore the process of collecting together the step's variables.
+With some examples, we'll now explore the process of collecting together a step's variables, which involves inspecting the **RunningWorkflow** record, the step's ``input``, ``options`` and ``outputs``, and the workflow's ``variable-mapping``.
