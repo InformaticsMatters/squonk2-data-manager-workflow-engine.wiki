@@ -5,16 +5,16 @@ Workflows are defined using YAML. The schema for a workflow can be found in the 
     What follows is a discussion of workflows for version 2.0 of the workflow engine.
     You can find a number of example workflows in the engine repository's ``test/workflow-definitions`` directory.
 
-In general, a workflow definition requires a declaration of the following: -
+In general, a workflow definition requires the provision of the following: -
 
-1. **Information**
+1. An **Information** block
 2. **Variables**
 3. **Variable Mapping**
-4. **Steps**
+4. **Steps** (Job specifications)
 
 Information
 ===========
-All workflows need an information section, typically found at the start of the definition. The supported root-level properties are described in the following table: -
+All workflows need an information section. The supported root-level properties are described in the following table: -
 
 ============ ====== ===========
 Property     Type   Description
@@ -46,19 +46,21 @@ Here's an example: -
 
 Variables
 =========
-An optional (although typically always present) root-level property ``variables`` declares all the ``inputs``, ``outputs``, and ``options`` a user is expected to provide when they execute the workflow.
+An optional (although typically always present) root-level property, ``variables`` declares all the ``inputs``, ``outputs``, and ``options`` a user is expected to provide when they execute the workflow.
 
-    The workflow's schema does not cover this section, its structure is defined by the Data Manager Job definitions schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present to simplify UI development by allowing it to reuse variable logic used when launching Jobs.
+    The workflow schema does not cover this section, its structure is defined by the DM Job definition schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present to simplify UI development by allowing the UI to reuse variable logic that is used when launching Jobs.
 
 Variable Mapping
 ================
-A workflow that contains variables (and all of them do) must contain a root-level ``variable-mapping`` property. This is a structure that defines the mapping of workflow variable to the variables of the individual Jobs within the workflow. There are sections for ``inputs``, ``ouptuts``, and ``options``.
+A workflow that contains variables (almost all of them do) must contain a root-level ``variable-mapping`` property. This is a structure that defines the mapping of the workflow variables to the variables of individual steps within the workflow. There are sections for ``inputs``, ``ouptuts``, and ``options``.
 
 Inputs
 ------
-We refer to *inputs* when we discuss files expected by Jobs.
+We use an *input* to describe files expected by Jobs (Steps).
 
-It may seem to duplicate values form the ``variables`` section. ``inputs`` is an array that simply identifies input variable names used somewhere within the workflow. It's a temporary structure in 2.0 to simplify UI development by separating workflow semantics from Job execution.
+    Jobs in a workflow are defined in a ``step``, which will be covered later in the **steps** section.
+
+``inputs`` is an array that identifies input variables that are used somewhere within the workflow. It's a temporary structure in 2.0 to simplify UI development by separating workflow semantics from Job execution.
 
 Here's an example: -
 
@@ -71,9 +73,9 @@ Here's an example: -
    
 Options
 -------
-We refer to *options* when we discuss parameters used in Jobs, configuration values that are not input or output files.
+We use *options* to describe non-file parameters (numerical values, strings etc.) used in Steps, configuration values that are not input or output files.
 
-The ``options`` section of the ``variable-mapping`` block is an array that declares all the options of the workflow and an array of Job options they are to be used for.
+The ``options`` section of the ``variable-mapping`` block is an array that declares all the options of the workflow and an array of Steps that use them.
 
 In the following example the workflow declares two options: ``option-a`` whose value will be used for the Job variable ``threshold`` in ``step-1``, and ``option-b`` which will be used for Job variable ``floor`` in ``step-1``, and Job variable ``minimum`` in ``step-2``: -
 
@@ -94,11 +96,9 @@ In the following example the workflow declares two options: ``option-a`` whose v
 
 Outputs
 -------
-We refer to *outputs* when we discuss files created by Jobs.
+We use an *output* to describe files created by Jobs (Steps).
 
-The ``outputs`` section of the ``variable-mapping`` block is an array that declares all the outputs of the workflow. These will typically be the *outputs* of one of the Jobs the workflow executes. Each output declaration contains the name of a workflow output variable and the Job and output variable that is its source.
-
-    Jobs in a workflow are defined in a ``step``, which will be covered in the **steps** section below.
+The ``outputs`` section of the ``variable-mapping`` block is an array that declares all the outputs of the workflow. These will typically be the *outputs* of one (or more) of the Steps the workflow executes. Each output declaration contains the name of a workflow output variable and the Job and output variable that is its source.
 
 In the following example the workflow declares two outputs: ``output-a`` will be a copy of the file named in the Job variable ``output-file`` used in ``step-4``, and ``output-b``, which will be a copy of the file named in the Job variable ``output-file`` used in ``step-5``: -
 
@@ -123,13 +123,11 @@ Warning
    Instead the name of the file will be the value of the corresponding
    step output variable.
 
-When a workflow finishes (successfully) the outputs are copied (sym-linked) to the **Project** directory the workflow is executed in. Files not declared an output are left in their Job executions directory, which is separate to the Project directory. This behaviour is the responsibility of the Data Manager.
-
 Steps
 =====
-Jobs that are run in the workflow are defined in the root-level property ``steps``, an array of Job *specifications*, *inputs*, *options* and *outputs*. The engine will execute steps in the order they are defined.
+Jobs that are run in the workflow are defined in the root-level array property ``steps``. It is an array of Job *specifications*, *inputs*, *options*, and *outputs*. The 2.0 engine executes steps in the order they are defined in the workflow YAML file.
 
-Every step requires a ``name`` and a ``specification``. The name identifies the step, which has to be unique within the workflow. The specification provides a structured definition of a Squonk2 Job that includes its ``variables`` (names and values). This *specification* behaves exactly as it does when providing a specific action when launching a Data Manager Job via the API. 
+Every step requires a ``name`` and a ``specification``. The name is used to identify the step, which has to be unique within the workflow. The specification provides a structured reference to a Squonk2 Job that also includes the ``variables`` (names and values) required to be set when the workflow is run. This *specification* behaves exactly as it does when providing a specification when launching a DM Job via the API. 
 
 In the following example the workflow declares a step that will run the ``rdkit-molprops`` Job exposing the variable ``col1`` with a default value of 123: -
 
