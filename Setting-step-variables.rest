@@ -20,6 +20,7 @@ Imortantly: --
 
 Example 1
 =========
+Here, step variables are provisioned from workflow variables (present in the **RunningWorkflow** record).
 
 If we have the following **Workflow**: -
 
@@ -76,3 +77,6 @@ Then the step variables will be: -
 
 - **step-1**'s ``inputFile`` is derived from the workflow's input ``candidateMolecules``
 - The variable mapping also declares two options for **step-1** (``name`` and ``value``)
+
+Example 2
+=========
