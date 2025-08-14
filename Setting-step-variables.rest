@@ -10,6 +10,8 @@ Setting the variable map (a Python dictionary of Step variable names and values)
 
 With some examples, we'll now explore the process of collecting together a step's variables, which involves inspecting the **RunningWorkflow** record, the step's ``input``, ``options`` and ``outputs``, and the workflow's ``variable-mapping``.
 
+STEP VARIABLES NEED TO BE STORED!
+
 Imortantly: --
 
 - All top-level variables defined by the workflow are provided by the User when they run the workflow
@@ -20,7 +22,7 @@ Imortantly: --
 
 Example 1
 =========
-Here, step variables are provisioned from workflow variables (present in the **RunningWorkflow** record).
+In this example, step variables are provisioned from workflow variables (present in the **RunningWorkflow** record).
 
 If we have the following **Workflow**: -
 
@@ -64,7 +66,7 @@ And the following **RunningWorkflow** variables (note that all values are string
       "rdkitPropertyValue": "17"
     }
 
-Then the step variables will be: -
+Then the **step-1**'s variables will be: -
 
 .. code-block:: json
 
@@ -80,3 +82,52 @@ Then the step variables will be: -
 
 Example 2
 =========
+In this example, step variables are provisioned from a prior step's variables.
+
+If we have the following **Workflow**: -
+
+.. code-block:: yaml
+
+    steps:
+    - name: step2
+      description: Add column 2
+      specification:
+        collection: workflow-engine-unit-test-jobs
+        job: cluster-butina
+        version: "1.0.0"
+        variables:
+          name: "col2"
+          value: "999"
+      inputs:
+      - input: inputFile
+        from:
+          step: step1
+          output: outputFile
+      outputs:
+      - output: outputFile
+        as: step2.out.smi
+
+
+Variables used in a prior step can be retrieved using its **RunningWorkflowStep** record.
+If the **RunningWorkflowStep** variables for **step-1** are: -
+
+.. code-block:: json
+
+    {
+      "inputFile": "C=1CCCCC1",
+      "outputFile": "first-step.out.smi",
+      "name": "x",
+      "value": "17"
+    }
+
+Then **step-2**'s variables will be: -
+
+.. code-block:: json
+
+    {
+      "inputFile": "first-step.out.smi",
+      "outputFile": "step2.out.smi",
+      "col2": "999"
+    }
+
+- **step-2**'s ``inputFile`` is derived from **step-1**'s ``outputFile``
