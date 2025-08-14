@@ -4,6 +4,7 @@
 * [Workflow definitions][workflow-definitions]
 * [Filesystem][filesystem]
 * [Event system][event-system]
+* [Package modules][package-modules]
 * [Launching steps][launching-steps] (wip)
   * [Setting step variables][setting-step-variables] (wip)
   * [Handling launch errors][handling-launch-errors] (wip)
@@ -16,6 +17,7 @@
 [handling-launch-errors]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Handling-launch-errors
 [home]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Home
 [launching-steps]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Launching-steps
+[package-modules]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Package-modules
 [setting-step-variables]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Setting-step-variables
 [terminating-a-workflow]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Terminating-a-workflow
 [workflow-definitions]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Workflow-definitions-(2.0)
