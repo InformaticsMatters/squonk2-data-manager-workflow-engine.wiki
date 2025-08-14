@@ -6,7 +6,7 @@
 * [Event system][event-system]
 * [Package modules][package-modules]
 * [Launching steps][launching-steps]
-  * [Setting step variables][setting-step-variables] (wip)
+  * [Setting step variables][setting-step-variables]
   * [Handling launch errors][handling-launch-errors]
 * [Step replication][step-replication] (wip)
 * [Terminating a workflow][terminating-a-workflow]
