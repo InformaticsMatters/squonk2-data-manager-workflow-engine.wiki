@@ -4,7 +4,7 @@ Starting a workflow
 ===================
 A new workflow starts when the engine receives a **WorkflowMessage** where ``action="START"``.
 
-The message will provide the UUID of a **RunningWorkflow** record that has been created by the Data Manager. The engine must use this message property to obtain that record and that of the **Workflow** using the Workflow API given to the class initialiser. The engine will also use the **InstanceLauncher**, also given to the engine's class initialiser. 
+The message will provide the UUID of a **RunningWorkflow** record that has been created by the DM. The engine must use this message property to obtain that record and that of the **Workflow** using the Workflow API given to the class initialiser. The engine will also use the **InstanceLauncher**, also given to the engine's class initialiser. 
  
 For the simple linear engine implementation the engine can assume that the *first* step declared in the workflow is the first step to execute.
 
@@ -16,7 +16,7 @@ When starting a workflow's first step the engine must do the following: -
 
 1. Use the API Adapter to create a **RunningWorkflowStep** record
 2. Determine the steps' variables and values (see `Setting step variables`_)
-3. Optionally use the Data Manager **Job Decoder** to verify that the chosen variables and values satisfy the Step's Job command
+3. Optionally use the DM **Job Decoder** to verify that the chosen variables and values satisfy the Step's Job command
 4. Save the step's variables in the **RunningWorkflowStep**. This is required to allow the use of a steps's variables in future steps.
 5. Create and populate a **LaunchParameters** object
 6. Call the **InstanceLauncher** ``launch()`` method, providing the **LaunchParameters** object.
