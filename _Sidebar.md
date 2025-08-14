@@ -4,10 +4,10 @@
 * [Workflow definitions][workflow-definitions]
 * [Filesystem][filesystem]
 * [Event system][event-system]
-* [Launching steps (wip)][launching-steps]
-  * [Setting step variables][setting-step-variables]
-  * [Handling launch errors][handling-launch-errors]
-* [Terminating a workflow][terminating-a-workflow]
+* [Launching steps][launching-steps] (wip)
+  * [Setting step variables][setting-step-variables] (wip)
+  * [Handling launch errors][handling-launch-errors] (wip)
+* [Terminating a workflow][terminating-a-workflow] (wip)
 
 ---
 
