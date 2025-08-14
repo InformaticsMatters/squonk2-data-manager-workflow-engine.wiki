@@ -37,12 +37,12 @@ Here's an example: -
 
 .. code-block:: yaml
 
-   ---
-   kind: DataManagerWorkflow
-   kind-version: "2025.2"
-   name: nop-fail
-   description: >-
-     A workflow with one step that fails
+    ---
+    kind: DataManagerWorkflow
+    kind-version: "2025.2"
+    name: nop-fail
+    description: >-
+      A workflow with one step that fails
 
 Variables
 =========
@@ -66,10 +66,10 @@ Here's an example: -
 
 .. code-block:: yaml
 
-   variable-mapping:
-     inputs:
-     - name: input-1.sdf
-     - name: input-2.sdf
+    variable-mapping:
+      inputs:
+      - name: input-1.sdf
+      - name: input-2.sdf
    
 Options
 -------
@@ -81,18 +81,18 @@ In the following example the workflow declares two options: ``option-a`` whose v
 
 .. code-block:: yaml
 
-   variable-mapping:
-     options:
-     - name: option-a
-       as:
-       - option: threshold
-         step: step-1
-     - name: option-b
-       as:
-       - option: floor
-         step: step-1
-       - option: minimum
-         step: step-2
+    variable-mapping:
+      options:
+      - name: option-a
+        as:
+        - option: threshold
+          step: step-1
+      - name: option-b
+        as:
+        - option: floor
+          step: step-1
+        - option: minimum
+          step: step-2
 
 Outputs
 -------
@@ -104,24 +104,24 @@ In the following example the workflow declares two outputs: ``output-a`` will be
 
 .. code-block:: yaml
 
-   variable-mapping:
-     outputs:
-     - name: output-a
-       from:
-         step: step-4
-         output: output-file
-     - name: output-b
-       from:
-         step: step-5
-         output: output-file
+    variable-mapping:
+      outputs:
+      - name: output-a
+        from:
+          step: step-4
+          output: output-file
+      - name: output-b
+        from:
+          step: step-5
+          output: output-file
 
 The name of a workflow output file is set by the variable in the ``variables`` section whose name is provided as the ``variable-mapping->outputs->name`` value. 
 
 Warning
-   The workflow engine currently is not looking at the ``variables`` section
-   and clearly is unable to satisfy this part of the design at the moment.
-   Instead the name of the file will be the value of the corresponding
-   step output variable.
+    The workflow engine currently is not looking at the ``variables`` section
+    and clearly is unable to satisfy this part of the design at the moment.
+    Instead the name of the file will be the value of the corresponding
+    step output variable.
 
 Steps
 =====
@@ -133,16 +133,16 @@ In the following example the workflow declares a step that will run the ``rdkit-
 
 .. code-block:: yaml
 
-   steps:
-   - name: step1
-     description: Add column 1
-     specification:
-       collection: workflow-engine-unit-test-jobs
-       job: rdkit-molprops
-       version: "1.0.0"
-       variables:
-         name: "col1"
-         value: 123
+    steps:
+    - name: step1
+      description: Add column 1
+      specification:
+        collection: workflow-engine-unit-test-jobs
+        job: rdkit-molprops
+        version: "1.0.0"
+        variables:
+          name: "col1"
+          value: 123
 
 .. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
 .. _rfc1035: https://www.ietf.org/rfc/rfc1035.txt
