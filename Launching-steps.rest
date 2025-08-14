@@ -4,7 +4,7 @@ Starting a workflow
 ===================
 A new workflow starts when the engine receives a **WorkflowMessage** where ``action="START"``.
 
-The message will provide the UUID of a **RunningWorkflow** record. The engine must use this message property to obtain that record and that of the **Workflow** using the Workflow API given to the class initialiser. The engine will also use the **InstanceLauncher**, also given to the engine's class initialiser. 
+The message will provide the UUID of a **RunningWorkflow** record that has been created by the Data Manager. The engine must use this message property to obtain that record and that of the **Workflow** using the Workflow API given to the class initialiser. The engine will also use the **InstanceLauncher**, also given to the engine's class initialiser. 
  
 For the simple linear engine implementation the engine can assume that the *first* step declared in the workflow is the first step to execute.
 
