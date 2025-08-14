@@ -8,7 +8,7 @@
 * [Launching steps][launching-steps]
   * [Setting step variables][setting-step-variables]
   * [Handling launch errors][handling-launch-errors]
-* [Step replication][step-replication] (wip)
+* [Step replication][step-replication]
 * [Terminating a workflow][terminating-a-workflow]
 
 ---
