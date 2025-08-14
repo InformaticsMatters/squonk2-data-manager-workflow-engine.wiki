@@ -5,5 +5,8 @@ The engine depends on some of our other external public repositories: -
 - `squonk2-protobuf`_
 - `squonk2-data-manager-job-decoder`_
 
+    Throughout this documentation the abbreviations **DM** and **AS**
+    refer to the Squonk2 Data Manager and Account Sever respectively.
+
 .. _squonk2-protobuf: https://github.com/InformaticsMatters/squonk2-protobuf
 .. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
