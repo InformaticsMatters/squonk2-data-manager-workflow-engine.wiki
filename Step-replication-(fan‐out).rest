@@ -36,7 +36,12 @@ Here the engine must be prepared to call the **InstanceLauncher**'s ``launch()``
     )
     output = resp["output"]
 
-``output`` will be a (potentially empty) list of strings (filenames).
-The engine simply has to iterate through the list launching **step-2**
-with a separate ``inputFile`` value based on the item in the list.
+In the above code excerpt ``output`` will be a (potentially empty) list of strings (filenames).
+The engine simply has to iterate through the list, creating a **RunningWorkflowStep** record
+and then launching an instance for **step-2** using an ``inputFile`` variable value
+that is based on each item in the list.
 
+In this situation, when creating a **RunningWorkflowStep** record for each step,
+the ``replica`` parameter of the ``create_running_workflow_step()`` method **MUST** be used,
+with each **RunningWorkflowStep** record being provided with different, non-zero ``replica`` value.
+Typically the engine would use ``1`` for the first invocation, ``2`` for the second, and so-on.
