@@ -1,1 +1,11 @@
-Probably lying the most complex part of linear workflows is the process of setting a step's variables prior to launching it via the DM **Instance Launcher**.
+Setting the variable map (a Python dictionary of Step variable names and values) is probably the most complex part of  workflow execution. Steps (Jobs) are launched using the **InstanceLauncher** class object that is provided when the engine is initialised. The ``launch()`` method of this object takes a **LaunchParameters** object where variables can either be provided in the ``specification`` or separately using the launch parameters``specification_variables`` member: -
+
+.. code-block:: python
+
+    # Provide variables in the launch parameters specification
+    launch_parameters.specificaion["variables"] = step_variables
+    # ...or specification_variables.
+    # These variables "replace" any specification variables.
+    launch_parameters. specification_variables = step_variables
+
+Let's now explore the process of collecting together the step's variables.
