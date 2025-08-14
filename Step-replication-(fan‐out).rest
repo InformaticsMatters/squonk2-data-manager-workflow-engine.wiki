@@ -1,0 +1,18 @@
+Step replication is a step property that signals to the workflow engine that the step is to be launched a number of times, running concurrently, based on a list of output files declared in a prior step. Here each step instance runs in 'parallel' with its peers.
+
+A step declares this behaviour using the ``replicate`` property.
+
+In this example **step-2** is expected to run more than once (simultaneously) based on the number of values discovered for it's ``inputFile`` variable (superfluous YAML properties excluded for clarity): -
+
+.. code-block:: yaml
+
+    - name: step-2
+      replicate:
+        using:
+          input: inputFile
+      inputs:
+      - input: inputFile
+        from:
+          step: step-1
+          output: outputFile
+
