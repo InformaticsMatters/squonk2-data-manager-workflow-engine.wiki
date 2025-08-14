@@ -5,7 +5,7 @@
 * [Filesystem][filesystem]
 * [Event system][event-system]
 * [Package modules][package-modules]
-* [Launching steps][launching-steps] (wip)
+* [Launching steps][launching-steps]
   * [Setting step variables][setting-step-variables] (wip)
   * [Handling launch errors][handling-launch-errors]
 * [Step replication][step-replication] (wip)
