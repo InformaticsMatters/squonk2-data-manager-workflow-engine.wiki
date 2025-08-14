@@ -1,0 +1,8 @@
+A decision about whether the workflow ends is done on reception of the **PodMessage** event (message) that is received by the engine's ``handle_message()`` method. At this time the engine logic will determine that there are no more steps to launch. When this happend the engine **MUST**: -
+
+If the final **PodMessage** has indicated a failure (its ``exit_code`` is non-zero) the `Required Actions`_ described in "Handling launch errors" must be followed.
+
+If the final **PodMessage** has indicated success the following actions are required: -
+
+
+.. _required actions: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Handling-launch-errors#required-actions
