@@ -8,7 +8,7 @@
 * [Launching steps][launching-steps] (wip)
   * [Setting step variables][setting-step-variables] (wip)
   * [Handling launch errors][handling-launch-errors]
-* [Terminating a workflow][terminating-a-workflow] (wip)
+* [Terminating a workflow][terminating-a-workflow]
 
 ---
 
