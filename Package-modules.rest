@@ -14,9 +14,9 @@ workflow_abc.py
     It is here we find the definition of the API and instance launcher the engine needs.
 
 workflow_engine.py
-    The engine login
+    The engine logic
 
 workflow_validator.py
     The logic that is responsible for validating a workflow for the various *levels*
     of execution. A ``WorkflowValidator`` class provides validation for **CREATE**,
-    **TAG** and **RUN** levels of execution.
+    **TAG**, and **RUN** levels of execution.
