@@ -11,6 +11,7 @@
   * [Handling launch errors][handling-launch-errors]
 * [Step replication][step-replication]
 * [Terminating a workflow][terminating-a-workflow]
+* [Test framework][test-framework]
 
 ---
 
@@ -24,4 +25,5 @@
 [setting-step-variables]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Setting-step-variables
 [step-replication]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Step-replication-(fan%E2%80%90out)
 [terminating-a-workflow]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Terminating-a-workflow
+[test-framework]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Test-framework
 [workflow-definitions]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Workflow-definitions-(2.0)
