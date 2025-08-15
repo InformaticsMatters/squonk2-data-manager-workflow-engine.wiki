@@ -40,24 +40,36 @@ The **WorkflowValidator** also exposes a ``validate()`` method: -
 
 Validation will improve and become more invasive as we develop the engine.
 
-CREATE validation
-=================
+Validation
+==========
+There are three levels of validation, used when a workflow is created, when it is tagged, and when it is run. The three increasing levels of validation are described below: -
+
+CREATE
+------
 This is the simplest level of validation and simply ensures that the provided workflow definition complies with the schema.
 
-RUN validation
-==============
-As well as running the **CREATE** validation stage this level is responsible for ensuring that the workflow can be run. The logic should make sure that the workflow represents something that can be run by: -
+The DM will save workflow definitions even if they fail this level of validation. It does this so the **Workflow** database records can be used as a persistent storage facility. User of the workflow API must therefore expect to find workflow definitions that do not comply with the schema.
 
-1. Checking all the required workflow variables have been provided
+Workflows cannot be tagged, or run unless they pass this basic level of validation.
 
-TAG validation
-==============
-As well as running the **RUN** validation stage this level is responsible for ensuring that the workflow can be tagged: -
+TAG
+---
+As well as running the **CREATE** validation stage this level is responsible for ensuring that the workflow can be tagged: -
 
 1. Checking the step names are unique (within the workflow)
 2. There are no duplicate output variable names
 3. Workflow variable names are unique
 4. replicating steps refer to an exiting input variable
+
+    The function is a WIP
+
+RUN
+---
+As well as running the **TAG** validation stage this level is responsible for ensuring that the workflow can be run. The logic should make sure that the workflow represents something that can be run by: -
+
+1. Checking all the required workflow variables have been provided
+
+    The function is a WIP
 
 See also
 ========
