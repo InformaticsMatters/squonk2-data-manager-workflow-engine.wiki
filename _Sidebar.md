@@ -3,7 +3,7 @@
 * [Home][home]
 * [Design concepts][concept]
 * [Workflow definitions][workflow-definitions]
-  * [Workflow vaidation][workflow-validation]
+  * [Workflow validation][workflow-validation]
 * [Filesystem][filesystem]
 * [Event system][event-system]
 * [Package modules][package-modules]
