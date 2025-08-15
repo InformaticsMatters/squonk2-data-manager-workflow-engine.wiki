@@ -49,10 +49,6 @@ python modules located in ``tests/jobs``.
 
 When the launcher object is initialised it is given unit tests instances of the workflow API adapter (it too has to make API calls), and the message dispatcher - as it need to simulate the generation of **PodMessages**, that are sent via the dispatcher's internal queue to the engine's ``handle_message()`` function to simulate the end of the Job.
  
-A brief tour of the test framework follows, helped by a simple diagram: -
-
-.. image:: https://github.com/user-attachments/assets/ec45304c-c65b-4ca8-8e57-c97ee1934b25
-
 Where do we put..?
 ==================
 
@@ -67,6 +63,13 @@ Jobs
 
 The test filesystem
     The simulated Project directory can be found in ``tests/project-root``
+
+The process of testing a workflow definition
+============================================
+A brief tour of the operation of test framework for a unit test follows. This simple diagram illustrates the objects that play a role in the test: -
+
+.. image:: https://github.com/user-attachments/assets/ec45304c-c65b-4ca8-8e57-c97ee1934b25
+
 
 See also
 ========
