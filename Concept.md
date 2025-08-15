@@ -1,0 +1,1 @@
+The Workflow Engine relates to the logic responsible for the interpretation and execution of YAML-based workflow definitions. The engine's repository has two distinct responsibilities: the definition of the workflow **schema** (a *decoder*) and the implementation of the workflow **state machine** (a *workflow engine*).
