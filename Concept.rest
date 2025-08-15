@@ -13,4 +13,6 @@ Running Jobs outside of the DM is a relatively simple task - Jote creates a dock
 
     Now that I write this section of the documentation I do wonder whether developing code that would run "inside" the DM, outside of the DM environment was the best approach. Since the original concept it has resulted in the creation of a significant amount of custom logic that is required to _emulate_ the ability to launch Jobs and manage a workflow-related database. We could have developed a workflow state machine entirely in a client application - one that would rely solely on the DM REST API in order to run Workflow Jobs (steps). And, with the simplicity of deploying  Squonk2 to a local kubernetes cluster (with Docker Desktop of Minikube) at least, during testing, we'd be execution much , much more of the *real* code?
 
+    But, to coin a phrase ... *we are where we are*.
+
 .. _jote: https://github.com/InformaticsMatters/squonk2-data-manager-job-tester
