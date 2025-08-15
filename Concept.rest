@@ -26,5 +26,9 @@ When running (imported) in the DM, the DM would provide its won concrete impleme
 
 Testing without Kubernetes
 ==========================
+This is a significant challenge - the ability to run workflows without a *real* launcher or database. To do this we need functional implementations of both. This is achieved with classes that implement the above interface declarations located in the ``tests`` directory - along with a messaging framework that allows us to run the code asynchronously, as it is expected to.
+
+A more detailed explanation of the approach to testing can be found on the `Test framework`_ page.
 
 .. _jote: https://github.com/InformaticsMatters/squonk2-data-manager-job-tester
+.. _test framework: 
