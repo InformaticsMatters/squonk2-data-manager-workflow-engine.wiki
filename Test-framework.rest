@@ -53,6 +53,21 @@ A brief tour of the test framework follows, helped by a simple diagram: -
 
 .. image:: https://github.com/user-attachments/assets/ec45304c-c65b-4ca8-8e57-c97ee1934b25
 
+Where do we put..?
+==================
+
+Workflow definitions
+    Test workflows can be found in ``tests/workflow-definitions``
+
+Job definitions
+    Test job definitions can be found in ``tests/job-definitions``
+
+Jobs
+    Test jobs, those run by the unit test instance launcher, can be found in ``tests/jobs``
+
+The test filesystem
+    The simulated Project directory can be found in ``tests/project-root``
+
 See also
 ========
 
