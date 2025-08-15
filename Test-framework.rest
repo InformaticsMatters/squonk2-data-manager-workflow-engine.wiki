@@ -25,6 +25,30 @@ Each of these test modules has its own unit test module, which verifies the simu
 
 All of the above are required to simulate the services that are offered by the DM. They are essential if the engine's behaviour is to be thoroughly tested.
 
+message_queue.py
+================
+A simulation of the RabbitMQ queue in the DM. It has a ``put()`` method that serializes ProtocolBuffer messages and places them on a queue. A ``run()`` method picks messages off the queue and deserializes them back into ProtocolBuffer objects before sending them to a *receiver* function.
+
+In the UnitTest framework the receiver is the WorkflowEngine's ``handle_message()`` method.
+
+message_dispatcher.py
+=====================
+This is a very simple object that relies on an underlying ``message_queue.py`` queue. The initialiser creates an instance of the queue and a ``send()`` method puts messages on the queue.
+
+wapi_adapter.py
+===============
+This *simulates* the responses that would be received from the DM API. It uses Python dictionaries to represent those used in the DM.
+Because the workflow engine runs in an event-driven multiprocessing environment the dictionaries cannot be held in memory. So ensure the simulated tables are available to all process the objects are pickled to (and unpickled from) the file system (in 'tests/pickle-files').
+
+A separate pickle file is used for each *simulated* database table. The class initialiser resets all the pickle files.
+
+instance_launcher.py
+====================
+The instance launcher offers a ``launch()`` method where Jobs are represented by
+python modules located in ``tests/jobs``.
+
+When the launcher object is initialised it is given unit tests instances of the workflow API adapter (it too has to make API calls), and the message dispatcher - as it need to simulate the generation of **PodMessages**, that are sent via the dispatcher's internal queue to the engine's ``handle_message()`` function to simulate the end of the Job.
+ 
 A brief tour of the test framework follows, helped by a simple diagram: -
 
 .. image:: https://github.com/user-attachments/assets/ec45304c-c65b-4ca8-8e57-c97ee1934b25
