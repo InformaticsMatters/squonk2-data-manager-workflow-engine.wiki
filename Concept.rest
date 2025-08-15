@@ -31,4 +31,4 @@ This is a significant challenge - the ability to run workflows without a *real* 
 A more detailed explanation of the approach to testing can be found on the `Test framework`_ page.
 
 .. _jote: https://github.com/InformaticsMatters/squonk2-data-manager-job-tester
-.. _test framework: 
+.. _test framework: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Test-framework
