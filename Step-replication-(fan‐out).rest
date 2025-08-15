@@ -41,7 +41,7 @@ The engine simply has to iterate through the list, creating a **RunningWorkflowS
 and then launching an instance for **step-2** using an ``inputFile`` variable value
 that is based on each item in the list.
 
-The LaunchParameter "replica"
+The "replica" LaunchParameter 
 -----------------------------
 When launching a single step more than once you will create a **RunningWorkflowStep** record for each launch. Under these circumstances you **MUST** use the ``replica`` parameter of the ``create_running_workflow_step()`` method. You must provide each call with different, non-zero integer value. Typically you would use ``1`` for the first invocation, ``2`` for the second, and so-on.
 
