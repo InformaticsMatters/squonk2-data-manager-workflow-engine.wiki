@@ -1,5 +1,4 @@
-The test InstanceLauncher is responsible for a number of actions when the engine under test calls ``launch()``. The ``launch()`` method…
-
+The test **InstanceLauncher** is responsible for a number of actions when the engine under test calls ``launch()``, which…
 
 1. Gets the named **RunningWorkflowStep** using the workflow API
 2. Creates a simulated **Instance** database record and sets its `running_workflow_id` to the given RunningWorkflowStep UUID. This is done because it is important for the engine, which will expect to find an instance UUID in the corresponding **PodMessage** that it expects to receive.
