@@ -70,6 +70,35 @@ A brief tour of the operation of test framework for a unit test follows. This si
 
 .. image:: https://github.com/user-attachments/assets/ec45304c-c65b-4ca8-8e57-c97ee1934b25
 
+All the example workflows that need to be tested (those in the ``tests/workflow-definitions`` directory) are tested by the ``tests/test_workflow_engine_examples.py`` pytest-based module. It consists of a **fixture** that initiates the following objects: -
+
+- An API adapter
+- A message queue
+- A message dispatcher
+- An instance launcher
+- A workflow engine
+
+All of these are required to test a workflow.
+
+In ``tests/test_workflow_engine_examples.py`` a ``start_workflow()`` function simplifies the start of a workflow by emulating the user's use of the DM `/workflow/{id}/run` API logic. It creates expected database records, loads the workflow file to be tested and then simulates the **WorkflowMessage** that will be handled by the engine under test.
+Every unit test in the module used the ``start_workflow()`` function, each passing their own workflow definition to be tested.
+
+A ``wait_for_workflow()`` function simply wait for the corresponding **RunningWorkflow** to become **done**, with a **success** value that matches expectations (workflows under test can be expected to be successful or to have failed).
+
+Regardless of the workflow under test, a typically unit test function that expects the workflow execution to be successful therefore looks something like this: -
+
+.. code-block:: python
+
+    def test_workflow_engine_example_two_step_nop(basic_engine):
+        # Arrange
+        md, da = basic_engine
+
+        # Act
+        r_wfid = start_workflow(md, da, "example-two-step-nop", {})
+
+        # Assert
+        wait_for_workflow(da, r_wfid)
+        # Any additional checks that are workflow-specific...
 
 See also
 ========
