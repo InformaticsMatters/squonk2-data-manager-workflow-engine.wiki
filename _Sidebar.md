@@ -3,6 +3,7 @@
 * [Home][home]
 * [Design concepts][concept]
 * [Workflow definitions][workflow-definitions]
+  * [Workflow vaidation][workflow-validation]
 * [Filesystem][filesystem]
 * [Event system][event-system]
 * [Package modules][package-modules]
@@ -27,3 +28,5 @@
 [terminating-a-workflow]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Terminating-a-workflow
 [test-framework]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Test-framework
 [workflow-definitions]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Workflow-definitions-(2.0)
+[workflow-validation]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Workflow-validation
+
