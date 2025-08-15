@@ -1,4 +1,6 @@
-The Workflow Engine relates to the logic responsible for the interpretation and execution of YAML-based workflow definitions. The engine's repository has two distinct responsibilities: the definition of the workflow **schema** (a *decoder*) and the implementation of the workflow **state machine** (a *workflow engine*).
+The Workflow Engine relates to the logic responsible for the interpretation and execution of YAML-based workflow definitions. The engine's repository has two distinct responsibilities: the definition and validation of the workflow using a **schema** and the implementation of the workflow logic (a *workflow engine*) - essentially a glorified *finite state machine* (`FSM`_).
+
+The schema and its validation would be placed in a **decoder** module (just as the DM Job's schema validation and access methods are). The engine (finite state machine) would be placed in the **workflow_engine** module.
 
 Original design requirements: -
 
@@ -30,5 +32,6 @@ This is a significant challenge - the ability to run workflows without a *real* 
 
 A more detailed explanation of the approach to testing can be found on the `Test framework`_ page.
 
+.. _fsm: https://en.wikipedia.org/wiki/Finite-state_machine
 .. _jote: https://github.com/InformaticsMatters/squonk2-data-manager-job-tester
 .. _test framework: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Test-framework
