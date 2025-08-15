@@ -1,4 +1,4 @@
-The engine is "Event Driven", so to test it we simply have to send events (Protocol Buffer messages) to its ``handle_message()`` method.
+The engine is **Event Driven**, so to test it we simply have to send events (Protocol Buffer messages) to its ``handle_message()`` method.
 
 This sounds simple enough but a key element of the engine is the manipulation of database records, and the asynchronous launching of Jobs. As a result, under test, the engine needs to run in a multi-process world as the DM does using a "mock" message bus to allow the transmission of and reception of messages. The engine relies on the behaviour of an **InstanceLauncher** and **Workflow API Adapter** in order to progress through the numerous stats a running workflow experiences. All of this leads to a test framework that is a challenging environment to construct, resulting in a significant amount of code before even the simplest of tests can be executed.
 
