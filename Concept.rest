@@ -22,6 +22,9 @@ As the code is to be independent of the DM repository, in order to follow sensib
 - The ``InstanceLauncher`` would provide an abstract interface that would allow the engine to run Jobs
 - The ``WorkflowAPI`` would provide an abstract interface that would allow access and modification of workflow-related database record.
 
-When running (imported) into the DM, the DM would provide its won concrete implementations of these interfaces. Under test the workflow engine repository would provide its own (mock) implementations.
+When running (imported) in the DM, the DM would provide its won concrete implementations of these interfaces as it creates instances of the WorkflowEngine class. Under test the workflow engine repository would provide its own (mock) implementations.
+
+Testing without Kubernetes
+==========================
 
 .. _jote: https://github.com/InformaticsMatters/squonk2-data-manager-job-tester
