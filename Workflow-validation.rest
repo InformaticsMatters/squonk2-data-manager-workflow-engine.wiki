@@ -21,6 +21,44 @@ The **WorkflowValidator** module exposes the level and validation results as an 
 
 The ``ValidationResult`` indicates success with an instance of the class with an ``error_num`` of ``0`` (zero) and where ``error_msg`` is ``None``. On error the ``error_num`` will be non-zero and ``error_msg`` will contain at least one user-digestible error message.
 
+ValidationResult SHOULD indicate success with an instance of the class with an error value of 0 and where error_msg is None. On error the error MUST be non-zero and error_msg MUST contain at least one user-digestible error message.
+
+The **WorkflowValidator** also exposes a ``validate()`` method: -
+
+.. code-block:: python
+
+    class WorkflowValidator:
+
+        @classmethod
+        def validate(
+            cls,
+            *,
+            level: ValidationLevel,
+            workflow_definition: dict[str, Any],
+            variables: dict[str, Any] | None = None,
+        ) -> ValidationResult:
+
+Validation will improve and become more invasive as we develop the engine.
+
+CREATE validation
+=================
+This is the simplest level of validation and simply ensures that the provided workflow definition complies with the schema.
+
+RUN validation
+==============
+As well as running the **CREATE** validation stage this level is responsible for ensuring that the workflow can be run. The logic should make sure that the workflow represents something that can be run by: -
+
+1. Checking all the required workflow variables have been provided
+
+TAG validation
+==============
+As well as running the **RUN** validation stage this level is responsible for ensuring that the workflow can be tagged: -
+
+1. Checking the step names are unique (within the workflow)
+2. There are no duplicate output variable names
+3. Workflow variable names are unique
+4. replicating steps refer to an exiting input variable
+
 See also
 ========
 
