@@ -1,7 +1,7 @@
 # The Workflow Engine
 
 * [Home][home]
-* [The design concept][concept]
+* [Design concepts][concept]
 * [Workflow definitions][workflow-definitions]
 * [Filesystem][filesystem]
 * [Event system][event-system]
