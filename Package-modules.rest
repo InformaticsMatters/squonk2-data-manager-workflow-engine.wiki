@@ -31,4 +31,4 @@ workflow_validator.py
     of execution. A ``WorkflowValidator`` class provides validation for **CREATE**,
     **TAG**, and **RUN** levels of execution (see the `Workflow validation`_ page).
 
-.. _workflow validation: x
+.. _workflow validation: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Workflow-validation
