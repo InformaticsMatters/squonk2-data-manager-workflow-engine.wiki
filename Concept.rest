@@ -15,4 +15,13 @@ Running Jobs outside of the DM is a relatively simple task - Jote creates a dock
 
     But, to coin a phrase ... *we are where we are*.
 
+External to the DM
+==================
+As the code is to be independent of the DM repository, in order to follow sensible *loosely coupled highly cohesive* design paradigm, the ability to launch (run) Job Instances and access the Data Manager database would be encapsulated in two interfaces, two abstract base classes: -
+
+- The ``InstanceLauncher`` would provide an abstract interface that would allow the engine to run Jobs
+- The ``WorkflowAPI`` would provide an abstract interface that would allow access and modification of workflow-related database record.
+
+When running (imported) into the DM, the DM would provide its won concrete implementations of these interfaces. Under test the workflow engine repository would provide its own (mock) implementations.
+
 .. _jote: https://github.com/InformaticsMatters/squonk2-data-manager-job-tester
