@@ -1,6 +1,7 @@
 # The Workflow Engine
 
 * [Home][home]
+* [The design concept][concept]
 * [Workflow definitions][workflow-definitions]
 * [Filesystem][filesystem]
 * [Event system][event-system]
@@ -13,6 +14,7 @@
 
 ---
 
+[concept]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Concept
 [event-system]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Event-system
 [filesystem]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Filesystem-directories-(Projects-and-Instances)
 [handling-launch-errors]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Handling-launch-errors
