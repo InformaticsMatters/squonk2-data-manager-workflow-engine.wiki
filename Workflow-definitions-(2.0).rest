@@ -54,8 +54,8 @@ Variable Mapping
 ================
 A workflow that contains variables (almost all of them do) must contain a root-level ``variable-mapping`` property. This is a structure that defines the mapping of the workflow variables to the variables of individual steps within the workflow. There are sections for ``inputs``, ``ouptuts``, and ``options``.
 
-Inputs
-------
+Workflow inputs
+---------------
 We use an *input* to describe files expected by Jobs (Steps).
 
     Jobs in a workflow are defined in a ``step``, which will be covered later in the **steps** section.
@@ -71,8 +71,8 @@ Here's an example: -
       - name: input-1.sdf
       - name: input-2.sdf
    
-Options
--------
+Workflow options
+----------------
 We use *options* to describe non-file parameters (numerical values, strings etc.) used in Steps, configuration values that are not input or output files.
 
 The ``options`` section of the ``variable-mapping`` block is an array that declares all the options of the workflow and an array of Steps that use them.
@@ -94,8 +94,8 @@ In the following example the workflow declares two options: ``option-a`` whose v
         - option: minimum
           step: step-2
 
-Outputs
--------
+Workflow outputs
+----------------
 We use an *output* to describe files created by Jobs (Steps).
 
 The ``outputs`` section of the ``variable-mapping`` block is an array that declares all the outputs of the workflow. These will typically be the *outputs* of one (or more) of the Steps the workflow executes. Each output declaration contains the name of a workflow output variable and the Job and output variable that is its source.
@@ -144,8 +144,8 @@ In the following example the workflow declares a step that will run the ``rdkit-
           name: "col1"
           value: 123
 
-Inputs
-------
+Step inputs
+-----------
 Step inputs come from a workflow variable (declared in the ``variable-mapping`` block): -
 
 .. code-block:: yaml
@@ -169,8 +169,12 @@ Step inputs come from a workflow variable (declared in the ``variable-mapping`` 
           step: step-1
           output: outputFile
 
-outputs
--------
+Step options
+------------
+Steps don't declare options. Option values are assigned to steps using the ``variable-mapping`` block.
+
+Step outputs
+------------
 A step declares outputs when they are expected to be delivered to the workflow **Project** directory. If not named, all outputs of a step remain in the Step Job **Instance** directory on completion. They can be used as input to a following step, but they are only named as an output if the workflow developer wants the output in the project directory: -
 
 .. code-block:: yaml
