@@ -144,5 +144,44 @@ In the following example the workflow declares a step that will run the ``rdkit-
           name: "col1"
           value: 123
 
+Inputs
+------
+Step inputs come from a workflow variable, and the workflow variables has to be named: -
+
+.. code-block:: yaml
+
+    steps:
+    - name: step-1
+      inputs:
+      - input: inputFile
+        from:
+          workflow-input: candidateMolecules
+
+...or from a prior step's output: -
+
+.. code-block:: yaml
+
+
+    steps:
+    - name: step-2
+      inputs:
+      - input: inputFile
+        from:
+          step: step-1
+          output: outputFile
+
+outputs
+-------
+A steps declares outputs when they are expected to be delivered to the workflow **Project** directory. If not named, all outputs of a step remain in the Step Job **Instance** directory on completion. They can be used as input to a following step, but they are only named as an output if the workflow developer wants the output in the project directory: -
+
+.. code-block:: yaml
+
+    steps:
+    - name: step-1
+      outputs:
+      - output: outputFile
+
+
+
 .. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
 .. _rfc1035: https://www.ietf.org/rfc/rfc1035.txt
