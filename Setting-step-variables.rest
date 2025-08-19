@@ -6,7 +6,12 @@ Setting the variable map (a Python dictionary of Step variable names and values)
     launch_parameters.specificaion["variables"] = step_variables
     # ...or specification_variables.
     # These variables "replace" any specification variables.
-    launch_parameters. specification_variables = step_variables
+    launch_parameters.specification_variables = step_variables
+    # Provide 'inputs' to the step (files in the Project directory).
+    # These are typically step variables that are fulfilled by files
+    # in the Project directory. Thew launcher will copy these
+    # into the instance directory prior to launching the step Job.
+    launch_parameters.running_workflow_step_inputs = step_inputs
 
 With some examples, we'll now explore the process of collecting together a step's variables, which involves inspecting the **RunningWorkflow** record, the step's ``input``, ``options`` and ``outputs``, and the workflow's ``variable-mapping``.
 
@@ -27,33 +32,21 @@ If we have the following **Workflow**: -
 
 .. code-block:: yaml
 
-    variable-mapping:
-      inputs:
-      - name: candidateMolecules
-      outputs:
-      - name: clusteredMolecules
-        from:
-          step: final-step
-          output: outputFile
-      options:
-      - name: rdkitPropertyName
-        as:
-        - option: name
-          step: step1
-      - name: rdkitPropertyValue
-        as:
-        - option: value
-          step: step1
-
     steps:
     - name: step-1
-      inputs:
-      - input: inputFile
-        from:
-          workflow-input: candidateMolecules
-      outputs:
-      - output: outputFile
-        as: first-step.out.smi
+      variable-mapping:
+      - variable: inputFile
+        from-workflow:
+          variable: candidateMolecules
+      - variable: outputFile
+        from-workflow:
+          variable: clusteredMolecules
+      - variable: name
+        from-workflow:
+          variable: rdkitPropertyName
+      - variable: value
+        from-workflow:
+          variable: rdkitPropertyValue
 
 And the following **RunningWorkflow** variables (note that all values are strings): -
 
@@ -61,6 +54,7 @@ And the following **RunningWorkflow** variables (note that all values are string
 
     {
       "candidateMolecules": "C=1CCCCC1",
+      "clusteredMolecules": "results.sdf",
       "rdkitPropertyName": "x",
       "rdkitPropertyValue": "17"
     }
@@ -71,13 +65,13 @@ Then the **step-1**'s variables will be: -
 
     {
       "inputFile": "C=1CCCCC1",
-      "outputFile": "first-step.out.smi",
+      "outputFile": "results.sdf",
       "name": "x",
       "value": "17"
     }
 
 - **step-1**'s ``inputFile`` is derived from the workflow's input ``candidateMolecules``
-- The variable mapping also declares two options for **step-1** (``name`` and ``value``)
+- The variable mapping also declares two more variables for **step-1** (``name`` and ``value``)
 
 Example 2
 =========
@@ -97,15 +91,11 @@ If we have the following **Workflow**: -
         variables:
           name: "col2"
           value: "999"
-      inputs:
-      - input: inputFile
-        from:
-          step: step1
-          output: outputFile
-      outputs:
-      - output: outputFile
-        as: step2.out.smi
-
+      variable-mapping:
+      - variable: inputFile
+        from-step:
+          name: step1
+          variable: outputFile
 
 Variables used in a prior step can be retrieved using its **RunningWorkflowStep** record.
 If the **RunningWorkflowStep** variables for **step-1** are: -
@@ -125,8 +115,7 @@ Then **step-2**'s variables will be: -
 
     {
       "inputFile": "first-step.out.smi",
-      "outputFile": "step2.out.smi",
       "col2": "999"
     }
 
-- **step-2**'s ``inputFile`` is derived from **step-1**'s ``outputFile``
+- **step-2**'s ``inputFile`` is set to the value of **step-1**'s ``outputFile``
