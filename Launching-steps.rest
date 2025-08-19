@@ -19,7 +19,8 @@ When starting a workflow's first step the engine must do the following: -
 3. Optionally use the DM **Job Decoder** to verify that the chosen variables and values satisfy the Step's Job command
 4. Save the step's variables in the **RunningWorkflowStep**. This is required to allow the use of a steps's variables in future steps.
 5. Create and populate a **LaunchParameters** object
-6. Call the **InstanceLauncher** ``launch()`` method, providing the **LaunchParameters** object.
+6. Provide a value for the **LaunchParameters** ``running_workflow_step_inputs`` property. This is the list of step variables in the step's ``in`` declaration
+7. Call the **InstanceLauncher** ``launch()`` method, providing the **LaunchParameters** object
 
 Continuing a workflow
 =====================
