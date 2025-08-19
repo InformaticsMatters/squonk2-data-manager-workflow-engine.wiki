@@ -10,7 +10,7 @@
 * [Launching steps][launching-steps]
   * [Setting step variables][setting-step-variables]
   * [Handling launch errors][handling-launch-errors]
-* [Step replication][step-replication]
+* [Step replication (fan out)][step-replication]
 * [Terminating a workflow][terminating-a-workflow]
 * [Test framework][test-framework]
   * [How the test launcher runs Jobs][how-the-test-launcher-runs-jobs]
