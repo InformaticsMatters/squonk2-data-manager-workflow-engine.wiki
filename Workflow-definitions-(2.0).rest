@@ -9,8 +9,7 @@ In general, a workflow definition requires the provision of the following: -
 
 1. An **Information** block
 2. **Variables**
-3. **Variable Mapping**
-4. **Steps** (Job specifications)
+3. **Steps** (Job specifications)
 
 Information
 ===========
@@ -50,86 +49,13 @@ An optional (although typically always present) root-level property, ``variables
 
     The workflow schema does not cover this section, its structure is defined by the DM Job definition schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present to simplify UI development by allowing the UI to reuse variable logic that is used when launching Jobs.
 
-Variable Mapping
-================
-A workflow that contains variables (almost all of them do) must contain a root-level ``variable-mapping`` property. This is a structure that defines the mapping of the workflow variables to the variables of individual steps within the workflow. There are sections for ``inputs``, ``ouptuts``, and ``options``.
-
-Workflow inputs
----------------
-We use an *input* to describe files expected by Jobs (Steps).
-
-    Jobs in a workflow are defined in a ``step``, which will be covered later in the **steps** section.
-
-``inputs`` is an array that identifies input variables that are used somewhere within the workflow. It's a temporary structure in 2.0 to simplify UI development by separating workflow semantics from Job execution.
-
-Here's an example: -
-
-.. code-block:: yaml
-
-    variable-mapping:
-      inputs:
-      - name: input-1.sdf
-      - name: input-2.sdf
-   
-Workflow options
-----------------
-We use *options* to describe non-file parameters (numerical values, strings etc.) used in Steps, configuration values that are not input or output files.
-
-The ``options`` section of the ``variable-mapping`` block is an array that declares all the options of the workflow and an array of Steps that use them.
-
-In the following example the workflow declares two options: ``option-a`` whose value will be used for the Job variable ``threshold`` in ``step-1``, and ``option-b`` which will be used for Job variable ``floor`` in ``step-1``, and Job variable ``minimum`` in ``step-2``: -
-
-.. code-block:: yaml
-
-    variable-mapping:
-      options:
-      - name: option-a
-        as:
-        - option: threshold
-          step: step-1
-      - name: option-b
-        as:
-        - option: floor
-          step: step-1
-        - option: minimum
-          step: step-2
-
-Workflow outputs
-----------------
-We use an *output* to describe files created by Jobs (Steps).
-
-The ``outputs`` section of the ``variable-mapping`` block is an array that declares all the outputs of the workflow. These will typically be the *outputs* of one (or more) of the Steps the workflow executes. Each output declaration contains the name of a workflow output variable and the Job and output variable that is its source.
-
-In the following example the workflow declares two outputs: ``output-a`` will be a copy of the file named in the Job variable ``output-file`` used in ``step-4``, and ``output-b``, which will be a copy of the file named in the Job variable ``output-file`` used in ``step-5``: -
-
-.. code-block:: yaml
-
-    variable-mapping:
-      outputs:
-      - name: output-a
-        from:
-          step: step-4
-          output: output-file
-      - name: output-b
-        from:
-          step: step-5
-          output: output-file
-
-The name of a workflow output file is set by the variable in the ``variables`` section whose name is provided as the ``variable-mapping->outputs->name`` value. 
-
-Warning
-    The workflow engine currently is not looking at the ``variables`` section
-    and clearly is unable to satisfy this part of the design at the moment.
-    Instead the name of the file will be the value of the corresponding
-    step output variable.
-
 Steps
 =====
-Jobs that are run in the workflow are defined in the root-level array property ``steps``. It is an array of Job *specifications*, *inputs*, *options*, and *outputs*. The 2.0 engine executes steps in the order they are defined in the workflow YAML file.
+Jobs that are run in the workflow are defined in the root-level array property ``steps``. It is an array of Job *specifications* and *step variables*. The 2.0 engine executes steps in the order they are defined in the workflow YAML file.
 
-Every step requires a ``name`` and a ``specification``. The name is used to identify the step, which has to be unique within the workflow. The specification provides a structured reference to a Squonk2 Job that also includes the ``variables`` (names and values) required to be set when the workflow is run. This *specification* behaves exactly as it does when providing a specification when launching a DM Job via the API. 
+Every step requires a ``name`` and a ``specification``. The name is used to identify the step, which has to be unique within the workflow. The specification provides a structured reference to a Squonk2 Job that can also include pre-defined ``variables`` (names and values) that do not need to be set by the workflow when the workflow is run. This *specification* behaves exactly as it does when providing a specification when launching a DM Job via the API. 
 
-In the following example the workflow declares a step that will run the ``rdkit-molprops`` Job exposing the variable ``col1`` with a default value of 123: -
+In the following example the workflow declares a step that will run the ``rdkit-molprops`` Job with a pre-defined variable ``col1`` with a value of 123: -
 
 .. code-block:: yaml
 
@@ -144,45 +70,64 @@ In the following example the workflow declares a step that will run the ``rdkit-
           name: "col1"
           value: 123
 
-Step inputs
------------
-Step inputs come from a workflow variable (declared in the ``variable-mapping`` block): -
+Step variable mapping
+---------------------
+In addition to the specification's built-in variables any step variable can be _connected_ to a workflow variable or a variable used in a prior step. To make these connections steps
+can provide a ``variable-mapping`` block. In this example we declare that the step's ``inputFile`` variable is to be set to the value of the workflow variable ``candidateMolecules``: -
 
 .. code-block:: yaml
 
     steps:
     - name: step-1
-      inputs:
-      - input: inputFile
-        from:
-          workflow-input: candidateMolecules
+      [...]
+      variable-mapping:
+      - variable: inputFile
+        from-workflow:
+          variable: candidateMolecules
 
-...or from a prior step's output: -
+We do not care what the variable value is, or expect any particular type (string, integer, float) - we simply say the value of step variable ``inputFile`` is to be set from the workflow variable ``candidateMolecules``. The value will be set by the user when they run the workflow.
+
+In an alternative example, we declare that the step's ``inputFile`` variable is to be set to the value of the variable ``outputFile`` that can be obtained from a prior step: -
 
 .. code-block:: yaml
 
     steps:
     - name: step-2
-      inputs:
-      - input: inputFile
-        from:
-          step: step-1
-          output: outputFile
+      [...]
+      variable-mapping:
+      - variable: inputFile
+        from-step:
+          name: step-1
+          variable: outputFile
 
-Step options
-------------
-Steps don't declare options. Option values are assigned to steps using the ``variable-mapping`` block.
+You can only refer to a prior step. Variables cannot be set from values of variables in steps that have yet to run.
 
-Step outputs
-------------
-A step declares outputs when they are expected to be delivered to the workflow **Project** directory. If not named, all outputs of a step remain in the Step Job **Instance** directory on completion. They can be used as input to a following step, but they are only named as an output if the workflow developer wants the output in the project directory: -
+Step project inputs
+-------------------
+As well as declaring connections between step variables and workflow (or prior step) variables, for convenience the step also names those variables that are expected to be files (or directories) in the **Project** directory, and therefore need to be copied/linked into the step's execution directory. This is done with the ``in`` property. In the following we identify two such variables: -
 
 .. code-block:: yaml
 
     steps:
     - name: step-1
-      outputs:
-      - output: outputFile
+      [...]
+      in:
+      - inputFileA
+      - inputFileB
+
+``inputFileA`` and ``inputFileB`` are expected to be variables that are either in the step's ``specification`` or its ``variable-mapping`` block.
+    
+Step project outputs
+--------------------
+A step declares outputs when they are expected to be delivered to the workflow **Project** directory. In the following we identify a name of one of these variables: - 
+
+.. code-block:: yaml
+
+    steps:
+    - name: step-2
+      [...]
+      out:
+      - outputFile
 
 .. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
 .. _rfc1035: https://www.ietf.org/rfc/rfc1035.txt
