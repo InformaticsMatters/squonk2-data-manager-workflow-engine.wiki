@@ -2,14 +2,14 @@ Step replication is a step property that signals to the workflow engine that the
 
 A step declares this behaviour using the ``replicate`` property.
 
-In this example **step-2** is expected to run more than once (simultaneously) based on the number of values discovered for it's ``inputFile`` variable (superfluous YAML properties excluded for clarity): -
+In this example **step-2** is expected to run more than once (simultaneously) based on the number of values discovered for its ``inputFile`` variable (superfluous YAML properties excluded for clarity): -
 
 .. code-block:: yaml
 
     - name: step-2
       replicate:
         using:
-          input: inputFile
+          variable: inputFile
       variable-mapping:
       - variable: inputFile
         from-step:
@@ -43,7 +43,7 @@ that is based on each item in the list.
 
 The "replica" LaunchParameter 
 -----------------------------
-When launching a single step more than once you will create a **RunningWorkflowStep** record for each launch. Under these circumstances you **MUST** use the ``replica`` parameter of the ``create_running_workflow_step()`` method. You must provide each call with different, non-zero integer value. Typically you would use ``1`` for the first invocation, ``2`` for the second, and so-on.
+When launching a single step more than once you will create a **RunningWorkflowStep** record for each call to ``launch()``. Under these circumstances you **MUST** use the ``replica`` parameter of the ``create_running_workflow_step()`` method. You must provide each call with different, non-zero integer value. The value is not important as long as it is different for each call. Typically you would use ``1`` for the first invocation, ``2`` for the second, and so-on.
 
 See also
 ========
