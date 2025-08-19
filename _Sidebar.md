@@ -10,7 +10,6 @@
 * [Launching steps][launching-steps]
   * [Setting step variables][setting-step-variables]
   * [Handling launch errors][handling-launch-errors]
-  * [Copying step outputs][copying-step-outputs]
 * [Step replication (fan out)][step-replication]
 * [Terminating a workflow][terminating-a-workflow]
 * [Test framework][test-framework]
@@ -19,7 +18,6 @@
 ---
 
 [concept]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Concept
-[copying-step-outputs]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Copying-step-outputs
 [event-system]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Event-system
 [filesystem]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Filesystem-directories-(Projects-and-Instances)
 [handling-launch-errors]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Handling-launch-errors
