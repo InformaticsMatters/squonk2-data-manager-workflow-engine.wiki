@@ -1,1 +1,10 @@
-TBD
+When a step completes the engine must help the DM to copy any step *outputs* into the corresponding **Project** directory. The DM does not know that any step instance is the last step and it needs to be told, when a step finishes, so that it can copy (link) files the step generates (in its **Instance** directory) into the workflow **Project** directory.
+
+Any files (or directories) a step considers as an output will be contained in a step variable. The workflow designer places these variable names in the step's ``out`` block: -
+
+.. code-block:: yaml
+
+    step:
+      name: step-1
+      out:
+      - outputFile
