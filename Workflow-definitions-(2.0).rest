@@ -70,8 +70,8 @@ In the following example the workflow declares a step that will run the ``rdkit-
           name: "col1"
           value: 123
 
-Step variable mapping
----------------------
+Connecting variables to steps
+-----------------------------
 In addition to the specification's built-in variables any step variable can be _connected_ to a workflow variable or a variable used in a prior step. To make these connections steps
 can provide a ``variable-mapping`` block. In this example we declare that the step's ``inputFile`` variable is to be set to the value of the workflow variable ``candidateMolecules``: -
 
