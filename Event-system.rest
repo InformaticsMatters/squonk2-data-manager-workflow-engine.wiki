@@ -45,20 +45,35 @@ Using the ``instance`` property (a UUID string identifying the Step's Instance) 
 
 Basic operation
 ===============
-The following simplified message sequence diagram illustrates the engine's basic operation. For clarity some components are not shown. These include the RabbitMQ messaging service, Job operator, and Kubernetes. Don't worry if you do not understand the role of these missing services - they're not needed for this topic.
+The following simplified message sequence diagram (discussed below) illustrates the engine's basic operation. For clarity some components are not shown. These include the RabbitMQ messaging service, Job operator, and Kubernetes event system. Don't worry if you do not understand the role of these services - they're not needed in order to describe the engine's basic operation.
+
+<img width="1920" height="1080" alt="dm-workflow-engine 004" src="https://github.com/user-attachments/assets/e4bcfd3c-807f-4b26-8129-5894ecfaae13" />
 
 A
 -
-A user uses the DM UI or its REST API to "run" a workflow. After checking the legitimacy of the request the API creates a new ``RunningWorkflow`` record and then initiates the workflow by dispatching a **WorkflowMessage** ``START`` containing the record identity. The API then returns a ``CREATED`` API response to the caller, also giving the user the running workflow record ID. The message is received by the DM Protocol Buffer Consumer (**PBC**) Pod that passes the message to an instance of the  WorkflowEngine class via its ``handle_message()`` method. All messages sent to the workflow engine come from the **PBC**.
+A user uses the DM UI or its public REST API to "run" a workflow. After checking the legitimacy of the request the API creates a new ``RunningWorkflow`` record and then initiates the workflow by dispatching a **WorkflowMessage** ``START`` message containing the record's identity. The API then returns a ``CREATED`` API response to the caller, giving the user the running workflow record ID.
+
+The message is received by the DM Protocol Buffer Consumer (**PBC**) - a Pod that handles all messages and then passes the message to an instance of the  WorkflowEngine class via its ``handle_message()`` method.
+
+All messages sent to the workflow engine come from the **PBC**.
 
 B
 -
-The Workflow engine handles this ``START`` message by using **Workflow API** object to obtain RUnningW (given to the workflow engine along with an instance launcher during the engine's initialisation by the PBC) to 
-_
+The Workflow engine responds to this ``START`` message by using the **Workflow API** object to obtain the running workflow and workflow records. The engine's role during a ``START`` is to locate the first step, satisfy its variables and call the LaunchInstance's ``launch()`` method.
 
-D
-_
+The instance launcher is responsible for creating a ``RunningWorkflowStep`` record, used to track the state of the Step about to run. Additionally ``Task`` and ``Instance`` records are created, and used by any service that needs to, to track the job instance that represents the Step.
 
+The launcher finishes by creating a **CultivateMessage** that eventually results in the instance Pod being created from the context of the DM Celery Task Worker (**CTW**) Pod.
+
+The CTW is used to run things in the background or run long-running operations.
+
+C
+-
+After the step's instance has finished an internal Kubernetes event is picked-up by the DM Kubernetes Event Watcher (**KEW**) Pod and translated into a **PodMessage**, which is then processed by the PBC.
+
+The PBC responds to this (which is a message *known* to represent a Step's conclusion) and, as before, passes it to the workflow engine's ``handle_msg()`` function.
+
+The engine responds to the **PodMessage** by loading the corresponding step, running workflow, and workflow records to determine the next course of action. This may be the launch of another step or the end of the workflow. In either case the engine updates the step and running workflow records so that the state of the running workflow can be inspected in real-time via the DM public API.
  
 .. _pypi: https://pypi.org/project/im-protobuf/
 .. _ProtoDev documentation: https://protobuf.dev
