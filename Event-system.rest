@@ -43,6 +43,23 @@ This message is sent by the DM when an **Instance** Pod, one that is part of a W
 
 Using the ``instance`` property (a UUID string identifying the Step's Instance) the engine can retrieve the database **Instance** object, which will contain a reference to the **RunningWorkflowStep** record. Using this, the engine should be able to advance the workflow, starting the next step or terminating the running workflow.
 
+Basic operation
+===============
+The following simplified message sequence diagram illustrates the engine's basic operation. For clarity some components are not shown. These include the RabbitMQ messaging service, Job operator, and Kubernetes. Don't worry if you do not understand the role of these missing services - they're not needed for this topic.
+
+A
+-
+A user uses the DM UI or its REST API to "run" a workflow. After checking the legitimacy of the request the API creates a new ``RunningWorkflow`` record and then initiates the workflow by dispatching a **WorkflowMessage** ``START`` containing the record identity. The API then returns a ``CREATED`` API response to the caller, also giving the user the running workflow record ID. The message is received by the DM Protocol Buffer Consumer (**PBC**) Pod that passes the message to an instance of the  WorkflowEngine class via its ``handle_message()`` method. All messages sent to the workflow engine come from the **PBC**.
+
+B
+-
+The Workflow engine handles this ``START`` message by using **Workflow API** object to obtain RUnningW (given to the workflow engine along with an instance launcher during the engine's initialisation by the PBC) to 
+_
+
+D
+_
+
+ 
 .. _pypi: https://pypi.org/project/im-protobuf/
 .. _ProtoDev documentation: https://protobuf.dev
 .. _squonk2-protobuf: https://github.com/InformaticsMatters/squonk2-protobuf
