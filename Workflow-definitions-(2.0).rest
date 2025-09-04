@@ -1,15 +1,16 @@
-Workflows are defined using YAML. The schema for a workflow can be found in the engine's repository (``workflow/workflow-schema.yaml``). It can be used as a schema in an editor using a suitable URL. As an example, here's the URL for this version: -
+Workflows are defined using YAML.
+
+The schema for a workflow can be found in the engine's repository (``workflow/workflow-schema.yaml``) that can be used as a schema in an editor using a suitable URL. As an example, here's the URL for this version: -
 
 - ``https://raw.githubusercontent.com/InformaticsMatters/squonk2-data-manager-workflow-engine/refs/heads/2.0/workflow/workflow-schema.yaml``
 
-    What follows is a discussion of workflows for version 2.0 of the workflow engine.
-    You can find a number of example workflows in the engine repository's ``test/workflow-definitions`` directory.
+    What follows is a discussion of workflows for version 2.0, where you can find a number of example workflows in the engine repository's ``tests/workflow-definitions`` directory.
 
 In general, a workflow definition requires the provision of the following: -
 
 1. An **Information** block
-2. **Variables**
-3. **Steps** (Job specifications)
+2. **Workflow variables**
+3. **Steps** - Job specifications and "plumbing" (routing of variables)
 
 Information
 ===========
@@ -43,17 +44,19 @@ Here's an example: -
     description: >-
       A workflow with one step that fails
 
-Variables
-=========
+Workflow variables
+==================
 An optional (although typically always present) root-level property, ``variables`` declares all the ``inputs``, ``outputs``, and ``options`` a user is expected to provide when they execute the workflow.
 
-    The workflow schema does not cover this section, its structure is defined by the DM Job definition schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present to simplify UI development by allowing the UI to reuse variable logic that is used when launching Jobs.
+    The workflow 2.0 schema does not cover this section, its structure is defined by the DM Job definition schema located in our `squonk2-data-manager-job-decoder`_ repository. The workflow engine currently does not use this section, it is present to simplify UI development by allowing the UI to reuse logic it uses when launching Jobs to set variables when launching workflows.
 
 Steps
 =====
-Jobs that are run in the workflow are defined in the root-level array property ``steps``. It is an array of Job *specifications* and *step variables*. The 2.0 engine executes steps in the order they are defined in the workflow YAML file.
+The Jobs that are run by a workflow are defined in a root-level array of ``steps``, an array of Job *specifications*, *step variables*, and step *plumbing*.
 
-Every step requires a ``name`` and a ``specification``. The name is used to identify the step, which has to be unique within the workflow. The specification provides a structured reference to a Squonk2 Job that can also include pre-defined ``variables`` (names and values) that do not need to be set by the workflow when the workflow is run. This *specification* behaves exactly as it does when providing a specification when launching a DM Job via the API. 
+The 2.0 engine executes steps in the order they are defined in the workflow YAML file.
+
+Every step needs a ``name`` and a ``specification``. The ``name`` is used to identify the step, which has to be unique within the workflow. The ``specification`` provides a structured reference to a Squonk2 Job that can also include pre-defined ``variables`` (names and values) that do not need to be set when the workflow is run. This ``specification`` behaves exactly as it does when providing a specification when launching a DM Job via the API. 
 
 In the following example the workflow declares a step that will run the ``rdkit-molprops`` Job with a pre-defined variable ``col1`` with a value of 123: -
 
@@ -70,37 +73,46 @@ In the following example the workflow declares a step that will run the ``rdkit-
           name: "col1"
           value: 123
 
-Connecting variables to steps
------------------------------
-In addition to the specification's built-in variables any step variable can be _connected_ to a workflow variable or a variable used in a prior step. To make these connections steps
-can provide a ``variable-mapping`` block. In this example we declare that the step's ``inputFile`` variable is to be set to the value of the workflow variable ``candidateMolecules``: -
+Assigning workflow variables to steps
+=====================================
+*Workflow variables* specialise the workflow and typically require a user to identify project-level files that are to be processed along with the name of the output the workflow is expected to create (with optional defaults).
+
+To *connect* a workflow variable value to a step variable (input, option or output) we use the step's **plumbing** block.
+
+In the following example we declare that the step's ``inputFile`` variable is to be set from the value of the workflow variable called ``candidateMolecules``: -
 
 .. code-block:: yaml
 
     steps:
     - name: step-1
       [...]
-      variable-mapping:
+      plumbing:
       - variable: inputFile
         from-workflow:
           variable: candidateMolecules
 
-We do not care what the variable value is, or expect any particular type (string, integer, float) - we simply say the value of step variable ``inputFile`` is to be set from the workflow variable ``candidateMolecules``. The value will be set by the user when they run the workflow.
+We do not care what the variable value is, or expect any particular type (string, integer, float) - we are simply saying *the value of step variable inputFile is to be set from the workflow variable candidateMolecules*.
 
-In an alternative example, we declare that the step's ``inputFile`` variable is to be set to the value of the variable ``outputFile`` that can be obtained from a prior step: -
+    Variables in the workflow step's *plumbing* block have no concept of the variable's function. They are not inputs, outputs or options, they are just variables. It is assumed that every variable's name is unique within a step - the workflow engine is not interested in the variable's function or type. All variables are essentially treated as strings.
+
+Using a prior step's variable
+=============================
+You often need to connect a step's output to another step's input. To do this we use the step's **plumbing** block.
+
+Here the step's ``inputFile`` variable is to be set from the value of the variable ``outputFile`` using in the prior step named ``step-1``: -
 
 .. code-block:: yaml
 
     steps:
     - name: step-2
       [...]
-      variable-mapping:
+      plumbing:
       - variable: inputFile
         from-step:
           name: step-1
           variable: outputFile
 
-You can only refer to a prior step. Variables cannot be set from values of variables in steps that have yet to run.
+You can only refer to a prior step. Variables cannot be set from values of variables in steps that not yet run.
 
 Step project inputs
 -------------------
