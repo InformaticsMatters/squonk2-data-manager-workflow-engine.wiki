@@ -6,25 +6,23 @@ Workflows are started when a client (user) invokes the ``/workflow/{id}/run`` me
 
 The message will provide the UUID of a **RunningWorkflow** record that has been created by the DM. The engine must use this message property to obtain the database record and that of the **Workflow**. The engine does this using the Workflow API given to the class initialiser. The engine will also use the **InstanceLauncher**, also given to the engine's class initialiser. 
  
-For the simple linear engine implementation the engine can assume that the *first* step declared in the workflow YAML definition is the first step to execute.
+For the simple 2.0 linear engine implementation the engine assumes that the *first* step declared in the workflow definition is the first step to execute.
 
-As well as identifying the first step, one of the most important parts of the engine's responsibilities is the formation of a dictionary of variables that it needs to pass to the **InstanceLauncher** in order to actually start the step. The engine *must* provide names and values for all the variables for every Step Job that it executes. Each step declares these in its *inputs*, *options*, and *outputs* declarations.
+As well as identifying the first step, one of the most important parts of the engine's responsibilities is the formation of a dictionary of variables that it needs to pass to the **InstanceLauncher** in order to actually start the step. The engine *must* provide names and values for all the variables for every Step that it executes. Each step declares these in its **"plumbing"** declarations.
 
-    As this is a complex process, and a process common to the actions required when continuing a workflow (see below), it is documented separately in `Setting step variables`_.
+    As this is a complex process, and a process common to the actions required when continuing a workflow (see below), not just starting it, it is documented separately in `Setting step variables`_.
 
 When starting a workflow's first step the engine must do the following: -
 
-1. Use the API Adapter to create a **RunningWorkflowStep** record
-2. Determine the step's variables and values (see `Setting step variables`_)
-3. Optionally use the DM **Job Decoder** to verify that the chosen variables and values satisfy the Step's Job command
-4. Save the step's variables in the **RunningWorkflowStep**. This is required to allow the use of a steps's variables in future steps.
-5. Create and populate a **LaunchParameters** object
-6. Provide a value for the **LaunchParameters** ``running_workflow_step_inputs`` property. This is the list of step variables in the step's ``in`` declaration
-7. Call the **InstanceLauncher** ``launch()`` method, providing the **LaunchParameters** object
+1. Determine the step's variables and values (see `Setting step variables`_)
+2. Optionally use the DM **Job Decoder** to verify that the chosen variables and values satisfy the Step's Job command
+3. Create and populate a **LaunchParameters** object
+4. Provide a value for the **LaunchParameters** ``running_workflow_step_inputs`` property. This is the list of step variables in the plumbing block that are marked as ``from-project``
+5. Call the **InstanceLauncher** ``launch()`` method, providing the **LaunchParameters** object
 
 Continuing a workflow
 =====================
-The engine *decides* whether a workflow is to continue (more steps are the be launched) when a **PodMessage** message is sent to the engine's ``handle_message()`` method.
+The engine *decides* whether a workflow is to continue (more steps are the be launched) when a **PodMessage** message is received by the engine's ``handle_message()`` method.
 
 1. The **PodMessage** contains an ``instance`` reference that the engine **MUST** use to obtain the **Instance** record from the DM (using the workflow DM API)
 2. The **Instance** record will contain a ``running_workflow_step_id``, a UUID for the **RunningWorkflowStep** record that is the cause of the instance. The engine **MUST** retrieve the **RunningWorkflowStep** (and then **RunningWorkflow** and **Workflow** records).
