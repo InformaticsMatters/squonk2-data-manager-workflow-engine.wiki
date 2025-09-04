@@ -156,5 +156,28 @@ In the following we identify two variables (variables that are outputs of a job)
 
     Importantly, Outputs are not copied if the workflow fails.
 
+Pre-defined (built-in) variables
+--------------------------------
+The workflow provides engine provides a number of variables, available to all workflows.
+To use their value in a step variable you can use the ``from-predefined`` type in the **"plumbing"** block. Here we set a step's ``inputDirPrefix`` to the value of the pre-defined variable ``link-prefix``: -
+
+```yaml
+steps:
+- name: step-1
+  [...]
+  plumbing:
+  - variable: inputDirPrefix
+    from-predefined:
+      variable: link-prefix
+```
+
+The following variables are defined: -
+
+============ ===========
+Variable     Description
+============ ===========
+link-prefix  The directory prefix used for all prior steps linked into the existing step filesystem
+============ ===========
+
 .. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
 .. _rfc1035: https://www.ietf.org/rfc/rfc1035.txt
