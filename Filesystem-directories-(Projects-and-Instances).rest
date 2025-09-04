@@ -10,14 +10,14 @@ Each workflow **step** results in the execution of a DM Job **Instance**, a kube
 
 Prior to launching the Job (instance) the DM copies (hard-links) all the files identified as *inputs* into the instance directory it created for the Job. When the Job is complete the DM copies (hard-links) all the Job's *outputs* back to the parent project directory.
 
-Accessing project files (workflow inputs)
------------------------------------------
-Similar to Job execution, any **Step** in a workflow (essentially a Job Instance) that needs to access a project-level file relies on the file having been named in the workflow's ``variables`` ``inputs`` array.
+Defining inputs
+---------------
+Any **Step** in a workflow that needs to access a project-level file relies on the file having been named in the step's **"plumbing"** array.
 
-Writing project files (workflow outputs)
-----------------------------------------
-The DM is not responsible for knowing whether the step it executes will be the last, or whether its *outputs* need to be copied (hard-linked) to the parent Project directory. Here the engine has to help the DM by providing the step reference and its outputs via an API method (``realise_ouputs()``).
+Defining outputs
+----------------
+The DM is not responsible for knowing whether the step it executes will be the last, or whether its *outputs* need to be copied (hard-linked) to the parent Project directory. Here the engine has to help the DM by naming workflow outputs and providing these to the DM via an API method (``realise_ouputs()``).
 
-The DM uses the list of outputs provided in the API call, copying the files from the step's Instance directory to the parent project directory. 
+The DM uses the list of outputs provided in the API call, copying the files from the step's instance directory to the parent Project directory. 
 
 .. _pod: https://kubernetes.io/docs/concepts/workloads/pods/
