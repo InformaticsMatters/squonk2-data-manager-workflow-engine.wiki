@@ -21,7 +21,7 @@ The **WorkflowValidator** module exposes the level and validation results as an 
 
 The ``ValidationResult`` indicates success with an instance of the class with an ``error_num`` of ``0`` (zero) and where ``error_msg`` is ``None``. On error the ``error_num`` will be non-zero and ``error_msg`` will contain at least one user-digestible error message.
 
-ValidationResult SHOULD indicate success with an instance of the class with an error value of 0 and where error_msg is None. On error the error MUST be non-zero and error_msg MUST contain at least one user-digestible error message.
+``ValidationResult`` will indicate success with an ``error_num`` value of 0. The error message is not defined unless there's an error. When there is an error the ``error_nun`` will be a non-zero value and ``error_msg`` will contain at least one user-digestible error message.
 
 The **WorkflowValidator** also exposes a ``validate()`` method: -
 
