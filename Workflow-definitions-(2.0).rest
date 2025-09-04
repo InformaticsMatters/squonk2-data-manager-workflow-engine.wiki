@@ -76,7 +76,7 @@ In the following example the workflow declares a step that will run the ``rdkit-
           value: 123
 
 Assigning workflow variables to steps
-=====================================
+-------------------------------------
 *Workflow variables* specialise the workflow and typically require a user to identify project-level files that are to be processed along with the name of the output the workflow is expected to create (with optional defaults).
 
 To *connect* a workflow variable value to a step variable (input, option or output) we use the step's **"plumbing"** block.
@@ -97,9 +97,9 @@ We do not care what the variable value is, or expect any particular type (string
 
     Variables in the workflow step's *plumbing* block have no concept of the variable's function. They are not inputs, outputs or options, they are just variables. It is assumed that every variable's name is unique within a step - the workflow engine is not interested in the variable's function or type. All variables are essentially treated as strings.
 
-Using a prior step's variable
-=============================
-You often need to connect a step's output to another step's input. Again, to do this we use the step's **"plumbing"** block.
+Connecting step variables
+-------------------------
+You often need to connect one step's output to another step's input. Again, to do this we use the step's **"plumbing"** block.
 
 Here the step's ``inputFile`` variable value is to be set from the value of the variable ``outputFile`` that was used in the prior step named ``step-1``: -
 
@@ -116,8 +116,8 @@ Here the step's ``inputFile`` variable value is to be set from the value of the 
 
 You can only refer to a prior step. Variables cannot be set from values of variables in steps that have not already run.
 
-Step project inputs
--------------------
+Identifying project files (workflow inputs)
+-------------------------------------------
 As well as declaring connections between step variables and workflow (or prior step) variables, for convenience the step also names those variables that are expected to be files (or directories) in the **Project** directory, and therefore need to be copied/linked into the step's execution directory. This is done with the ``in`` property. In the following we identify two such variables: -
 
 .. code-block:: yaml
@@ -131,8 +131,8 @@ As well as declaring connections between step variables and workflow (or prior s
 
 ``inputFileA`` and ``inputFileB`` are expected to be variables that are either in the step's ``specification`` or its ``variable-mapping`` block.
     
-Step project outputs
---------------------
+Declaring workflow outputs
+--------------------------
 A step declares outputs when they are expected to be delivered to the workflow **Project** directory. In the following we identify a name of one of these variables: - 
 
 .. code-block:: yaml
