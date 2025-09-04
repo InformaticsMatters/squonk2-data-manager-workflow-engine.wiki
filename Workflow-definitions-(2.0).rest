@@ -52,11 +52,13 @@ An optional (although typically always present) root-level property, ``variables
 
 Steps
 =====
-The Jobs that are run by a workflow are defined in a root-level array of ``steps``, an array of Job *specifications*, *step variables*, and step *plumbing*.
+The Jobs that are run by a workflow are defined in a root-level array of ``steps``, an array of Job **"specifications"**, and **"plumbing"**.
 
 The 2.0 engine executes steps in the order they are defined in the workflow YAML file.
 
-Every step needs a ``name`` and a ``specification``. The ``name`` is used to identify the step, which has to be unique within the workflow. The ``specification`` provides a structured reference to a Squonk2 Job that can also include pre-defined ``variables`` (names and values) that do not need to be set when the workflow is run. This ``specification`` behaves exactly as it does when providing a specification when launching a DM Job via the API. 
+Every step needs a ``name`` and a ``specification``. The ``name`` is used to identify the step within the workflow, a name that has to be unique within the workflow. The ``specification`` provides a structured reference to a Squonk2 Job that can also include pre-defined ``variables`` (names and values) that do not need to be set when the workflow is run. This ``specification`` behaves exactly as it does when providing a specification when launching a DM Job via the API.
+
+The ``plumbing`` provides a mechanism to connect variables together. More on that later. 
 
 In the following example the workflow declares a step that will run the ``rdkit-molprops`` Job with a pre-defined variable ``col1`` with a value of 123: -
 
@@ -77,9 +79,9 @@ Assigning workflow variables to steps
 =====================================
 *Workflow variables* specialise the workflow and typically require a user to identify project-level files that are to be processed along with the name of the output the workflow is expected to create (with optional defaults).
 
-To *connect* a workflow variable value to a step variable (input, option or output) we use the step's **plumbing** block.
+To *connect* a workflow variable value to a step variable (input, option or output) we use the step's **"plumbing"** block.
 
-In the following example we declare that the step's ``inputFile`` variable is to be set from the value of the workflow variable called ``candidateMolecules``: -
+In the following example we declare that the step's ``inputFile`` variable value is to be set from the value of the workflow variable called ``candidateMolecules``: -
 
 .. code-block:: yaml
 
@@ -97,9 +99,9 @@ We do not care what the variable value is, or expect any particular type (string
 
 Using a prior step's variable
 =============================
-You often need to connect a step's output to another step's input. To do this we use the step's **plumbing** block.
+You often need to connect a step's output to another step's input. Again, to do this we use the step's **"plumbing"** block.
 
-Here the step's ``inputFile`` variable is to be set from the value of the variable ``outputFile`` using in the prior step named ``step-1``: -
+Here the step's ``inputFile`` variable value is to be set from the value of the variable ``outputFile`` that was used in the prior step named ``step-1``: -
 
 .. code-block:: yaml
 
@@ -112,7 +114,7 @@ Here the step's ``inputFile`` variable is to be set from the value of the variab
           name: step-1
           variable: outputFile
 
-You can only refer to a prior step. Variables cannot be set from values of variables in steps that not yet run.
+You can only refer to a prior step. Variables cannot be set from values of variables in steps that have not already run.
 
 Step project inputs
 -------------------
