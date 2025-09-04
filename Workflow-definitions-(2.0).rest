@@ -156,8 +156,8 @@ In the following we identify two variables (variables that are outputs of a job)
 
     Importantly, Outputs are not copied if the workflow fails.
 
-Pre-defined (built-in) variables
---------------------------------
+Pre-defined (built-in) engine variables
+---------------------------------------
 The workflow provides engine provides a number of variables, available to all workflows.
 To use their value in a step variable you can use the ``from-predefined`` type in the **"plumbing"** block. Here we set a step's ``inputDirPrefix`` to the value of the pre-defined variable ``link-prefix``: -
 
