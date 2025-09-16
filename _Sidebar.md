@@ -10,7 +10,7 @@
 * [Launching steps][launching-steps]
   * [Setting step variables][setting-step-variables]
   * [Handling launch errors][handling-launch-errors]
-* [Splitting (fan-out)][splitting]
+* Splitting
 * [Combining (fan-in)][combining]
 * [Terminating a workflow][terminating-a-workflow]
 * [Test framework][test-framework]
