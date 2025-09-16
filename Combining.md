@@ -1,0 +1,1 @@
+**Combining* steps combine multiple input files to produce a single output file, typically a concatenation process.
