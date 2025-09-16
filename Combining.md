@@ -27,3 +27,5 @@ Here's an example workflow excerpt: -
     from-predefined:
       variable: link-glob
 ```
+
+In the above example, the **combine** step uses an `inputFile` variable (whose value is the value of the `outputFile` variable of the **parallel** step). When the workflow engine decides to run the **combine** step it inspects the step's Job Definition, (version `1.0.0` of the `concatenate` job in the `demo` collection). The engine looks specifically for the definition of the job's `inputFile` variable. If the variable is found to be of type files then the *concatenate** step will be launched once and given a glob so the step can find the instance directories (hard-linked into its instance directory) where all the `outputFile` files can be found (one in each incoming instance directory).
