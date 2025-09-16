@@ -10,8 +10,8 @@
 * [Launching steps][launching-steps]
   * [Setting step variables][setting-step-variables]
   * [Handling launch errors][handling-launch-errors]
-* [Splitting](https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Splitting)
-* [Combining (fan-in)][combining]
+* [Splitting steps](https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Splitting)
+* [Combining steps](https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Combining)
 * [Terminating a workflow][terminating-a-workflow]
 * [Test framework][test-framework]
   * [How the test launcher runs Jobs][how-the-test-launcher-runs-jobs]
