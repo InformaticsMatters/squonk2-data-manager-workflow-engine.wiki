@@ -1,0 +1,1 @@
+Splitting, or "fan out", is used to refer to a step Job that creates multiple outputs that are expected to be processed by multiple instances of a following step, with each instance running concurrently with its peer (in parallel).
