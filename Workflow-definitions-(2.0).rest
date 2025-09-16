@@ -160,7 +160,7 @@ Pre-defined (built-in) engine variables
 ---------------------------------------
 The workflow engine provides a number of pre-defined (built-in) variables, available to all workflows. To use their values in a step variable you can use the ``from-predefined`` type in the **"plumbing"** block.
 
-Here we set a step's ``inputDirPrefix`` to the value of the pre-defined variable ``link-prefix``: -
+Here we set a step's ``inputDirPrefix`` to the value of the pre-defined variable ``link-glob``: -
 
 ```yaml
 steps:
@@ -169,7 +169,7 @@ steps:
   plumbing:
   - variable: inputDirPrefix
     from-predefined:
-      variable: link-prefix
+      variable: link-glob
 ```
 
 The following variables are defined and are available to all steps: -
@@ -177,7 +177,7 @@ The following variables are defined and are available to all steps: -
 ============ ===========
 Variable     Description
 ============ ===========
-link-prefix  The directory prefix used for all prior steps linked into the existing step filesystem
+link-glob    The directory glob used for prior step directories linked into the existing step filesystem
 ============ ===========
 
 .. _squonk2-data-manager-job-decoder: https://github.com/InformaticsMatters/squonk2-data-manager-job-decoder
