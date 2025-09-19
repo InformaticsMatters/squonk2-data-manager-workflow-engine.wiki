@@ -116,46 +116,6 @@ Here the step's ``inputFile`` variable value is to be set from the value of the 
 
 You can only refer to a prior step. Variables cannot be set from values of variables in steps that have not already run.
 
-Declaring workflow inputs (WIP)
--------------------------
-Workflow steps execute in sub-directories of the chosen **Project**. These sub-directories are also where all their files are located. A workflow step does not have automatic access to files in its Project directory.
-
-In order to process Project files you need to have them copied (hard-linked) into the step's execution directory. The DM will not link these files automatically, even if they are categorised as input variables in the Job specification. They have to be named. We do this in the step's **"plumbing"** block. In the following we identify two such variables: -
-
-.. code-block:: yaml
-
-    steps:
-    - name: step-1
-      [...]
-      plumbing:
-      - variable: inputFileA
-        from-project:
-      - variable: inputFileB
-        from-project:
-
-Any step can declare Project files as being required, not necessarily just the first step.
-    
-Declaring workflow outputs (WIP)
---------------------------
-As we've already stated - workflow steps execute in sub-directories of the chosen **Project**. These sub-directories are also where all their files are located. A workflow step does not have access to its Project directory. In order to publish the workflow's outputs, the corresponding output variables must be named.
-
-    Any step can produce outputs, it does not necessarily have to be the final step that produces outputs. The decision is yours.
-
-In the following we identify two variables (variables that are outputs of a job) as representing files that the engine (DM) needs to copy to the Project directory when the workflow finishes (successfully): - 
-
-.. code-block:: yaml
-
-    steps:
-    - name: step-2
-      [...]
-      plumbing:
-      - variable: outputOne
-        to-project:
-      - variable: outputTwo
-        to-project:
-
-    Importantly, Outputs are not copied if the workflow fails.
-
 Pre-defined (built-in) engine variables
 ---------------------------------------
 The workflow engine provides a number of pre-defined (built-in) variables, available to all workflows. To use their values in a step variable you can use the ``from-predefined`` type in the **"plumbing"** block.
