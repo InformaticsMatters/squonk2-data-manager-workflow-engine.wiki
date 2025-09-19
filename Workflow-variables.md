@@ -1,0 +1,1 @@
+In v2.0 workflow variables follow the same structure as Job variables. They are used by the workflow engine to identify input files (located in the **Project** directory) and workflow outputs
