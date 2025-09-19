@@ -5,6 +5,7 @@
 * [Workflow definitions][workflow-definitions]
   * [Workflow validation][workflow-validation]
 * [Filesystem][filesystem]
+  * [How do steps access files?]()
 * [Event system][event-system]
 * [Package modules][package-modules]
 * [Launching steps][launching-steps]
