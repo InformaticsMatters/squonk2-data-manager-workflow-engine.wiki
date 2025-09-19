@@ -2,6 +2,8 @@
 
 * [Home][home]
 * [Design concepts][concept]
+  * [The API adapter](api-adapter)
+  * [The instance launcher](instance-launcher)
 * [Workflow definitions][workflow-definitions]
   * [Workflow variables](workflow-variables)
   * [Workflow validation][workflow-validation]
