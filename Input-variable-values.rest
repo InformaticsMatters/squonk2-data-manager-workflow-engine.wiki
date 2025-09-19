@@ -1,1 +1,1 @@
-As we've seen in the :doc:`accessing-files` section, step input files are created from either a ``from-workflow`` or ``from-step`` declaration.
+As we've seen in the :doc:`Accessing files <accessing-files>` section, step input files are created from either a ``from-workflow`` or ``from-step`` declaration.
