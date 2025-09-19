@@ -116,7 +116,7 @@ Here the step's ``inputFile`` variable value is to be set from the value of the 
 
 You can only refer to a prior step. Variables cannot be set from values of variables in steps that have not already run.
 
-Declaring workflow inputs
+Declaring workflow inputs (WIP)
 -------------------------
 Workflow steps execute in sub-directories of the chosen **Project**. These sub-directories are also where all their files are located. A workflow step does not have automatic access to files in its Project directory.
 
@@ -135,7 +135,7 @@ In order to process Project files you need to have them copied (hard-linked) int
 
 Any step can declare Project files as being required, not necessarily just the first step.
     
-Declaring workflow outputs
+Declaring workflow outputs (WIP)
 --------------------------
 As we've already stated - workflow steps execute in sub-directories of the chosen **Project**. These sub-directories are also where all their files are located. A workflow step does not have access to its Project directory. In order to publish the workflow's outputs, the corresponding output variables must be named.
 
