@@ -1,0 +1,1 @@
+As we've seen in the **Accessing files** section, step input files are created from either a ``from-workflow`` or ``from-step`` declaration.
