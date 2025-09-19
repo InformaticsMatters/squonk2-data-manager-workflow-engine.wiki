@@ -26,3 +26,5 @@ In this scenario the workflow engine will launch step-3 with the following varia
 ```
 
 The DM will hard-link the file `molecules.smi` and the instance directory `.instance-123435678` into step-3's own instance directory.
+
+## Special considerations for "combining" steps
