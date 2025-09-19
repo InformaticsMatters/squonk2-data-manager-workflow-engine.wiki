@@ -61,7 +61,7 @@ What process puts files into a step's instance directory?
 
 It is the DM that places files into a step's instance directory, with help from the engine, which passes the values of the selected workflow files, and step instances a ``LaunchParameters`` object that is passed to the **InstanceLauncher** ``launch()`` command. Files are not copied. Dependent files (or directories) are `hard-linked`_ into a step's instance directory, illustrated by the following diagram: -
 
-.. image:: <img width="1920" height="1080" alt="dm-workflow-engine 005" src="https://github.com/user-attachments/assets/f0e6f0f0-f551-4818-ade3-01237679a8f0" />
+.. image:: https://github.com/user-attachments/assets/f0e6f0f0-f551-4818-ade3-01237679a8f0
 
 *   Project files are hard-linked into the step's instance directory
 *   Prior step files are made available by linking the prior step's entire instance directory
