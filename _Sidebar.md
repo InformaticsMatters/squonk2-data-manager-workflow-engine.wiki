@@ -6,6 +6,7 @@
   * [Workflow validation][workflow-validation]
 * [Filesystem][filesystem]
   * [Accessing files](accessing-files)
+  * [Input variable values](input-variable-values)
 * [Event system][event-system]
 * [Package modules][package-modules]
 * [Launching steps][launching-steps]
