@@ -5,7 +5,7 @@
 * [Workflow definitions][workflow-definitions]
   * [Workflow validation][workflow-validation]
 * [Filesystem][filesystem]
-  * [How do steps access files?](https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/How-do-workflow-steps-access-files)
+  * [How do steps access files?](How-do-workflow-steps-access-files)
 * [Event system][event-system]
 * [Package modules][package-modules]
 * [Launching steps][launching-steps]
