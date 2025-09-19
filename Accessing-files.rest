@@ -41,7 +41,7 @@ This reveals several important facts about the steps: -
 
 Who puts the file in the Steps's instance directory?
 
-The DM does that when the workflow engine launches the step, with help from the engine, which passes the values of the selected workflow files using the **InstanceLauncher** ``launch()`` command's ``LaunchParameters`` object.
+The DM does that when the workflow engine launches the step, with help from the engine, which passes the values of the selected workflow files using the **InstanceLauncher** ``launch()`` command's ``LaunchParameters`` object. The DM ensures that the named files are hard-linked into the step's instance directory.
 
 Accessing files in prior steps
 ******************************
