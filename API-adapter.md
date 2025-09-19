@@ -1,3 +1,3 @@
 The **API adapter** is an interface that defines methods the workflow engine needs that provide it with information about the Squonk2 environment. This typically involves access to and the ability to modify workflow-related database records (the workflow engine does not contain a database) and information about Job definitions.
 
-The engine defines the interface (an Abstract Base Class) that the DM implements.
+The engine defines the interface (an [Abstract Base Class](https://docs.python.org/3/library/abc.html)) that the DM implements.
