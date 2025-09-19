@@ -3,7 +3,7 @@
 * [Home][home]
 * [Design concepts][concept]
 * [Workflow definitions][workflow-definitions]
-  * [Workflow variables][workflow-variables]
+  * [Workflow variables](workflow-variables)
   * [Workflow validation][workflow-validation]
 * [Filesystem][filesystem]
   * [Accessing files](accessing-files)
