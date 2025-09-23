@@ -22,6 +22,13 @@
 * [Test framework][test-framework]
   * [How the test launcher runs Jobs][how-the-test-launcher-runs-jobs]
 
+## Low level design
+
+* [Decoder](decoder)
+* [Workflow ABC](abc)
+* [Workflow Engine](engine)
+* [Workflow Validator](validator)
+
 ---
 
 [concept]: https://github.com/InformaticsMatters/squonk2-data-manager-workflow-engine/wiki/Concept
