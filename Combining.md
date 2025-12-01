@@ -25,7 +25,7 @@ Here's an example workflow excerpt: -
       variable: outputFile
   - variable: inputDirPrefix
     from-predefined:
-      variable: link-glob
+      variable: instance-link-glob
 ```
 
 In the above example, the **combine** step uses an `inputFile` variable (whose value is the value of the `outputFile` variable of the **parallel** step). When the workflow engine decides to run the **combine** step it inspects the step's Job Definition, (version `1.0.0` of the `concatenate` job in the `demo` collection). The engine looks specifically for the definition of the job's `inputFile` variable. If the variable is found to be of type files then the *concatenate** step will be launched once and given a glob so the step can find the instance directories (hard-linked into its instance directory) where all the `outputFile` files can be found (one in each incoming instance directory).
@@ -34,7 +34,7 @@ In the above example, the **combine** step uses an `inputFile` variable (whose v
 
 1. When the workflow engine discovers a **combining** step, it does nothing about launching the step until all of the prior (**parallel**) steps have successfully completed. If a parallel step fails the workflow will not progress.
 2. A step can must use the pre-defined (built-in) variable exposed by the workflow engine (a filesystem [glob]) that is can use to locate the directories where the files to be combined can be found.
-3. Combining Jobs must provide two variables: one to accept the output filename of the prior step and another that accepts a filesystem glob value to identify the instance directories where each file can be found.
+3. Combining Jobs must provide two variables: one to accept the output filename of the prior step and another that accepts a filesystem glob value to identify the instance directories where each file can be found. In the above example the built-in `instance-link-glob` variable, which contains the glob-list of source directories, is used to set the step's `inputDirPrefix` variable.
 
 ---
 
